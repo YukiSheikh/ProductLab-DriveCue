@@ -1,0 +1,20 @@
+// Runs the real booking rules and web layer, and saves what they answered for the page. Nothing here is typed by hand.
+import { DatabaseSync } from "node:sqlite"; import { writeFileSync } from "node:fs";
+import { Scheduler, HOLD_MS } from "../scheduling-service/src/scheduler.js"; import { handle, run } from "../scheduling-service/src/api.js";
+const d = new DatabaseSync(":memory:"); let t = Date.parse("2027-01-11T12:00:00Z"), n = 0;
+const db = { all: (q, ...v) => d.prepare(q).all(...v), atomic: f => { d.exec("BEGIN"); try { const r = f(); d.exec("COMMIT"); return r; } catch (e) { d.exec("ROLLBACK"); throw e; } } };
+const s = new Scheduler(db, () => t, () => `hold-${++n}`);
+s.addSlots([["tue-9am-shop", "2027-01-12T15:00:00Z", "shop"], ["tue-3pm-home", "2027-01-12T21:00:00Z", "mobile"], ["wed-9am-shop", "2027-01-13T15:00:00Z", "shop"]].map(([id, starts, place]) => ({ id, starts, place })));
+const api = async (method, path, body) => { const r = await handle(new Request("https://demo.test/v1/north" + path, { method, headers: { authorization: "Bearer demo" }, body: body && JSON.stringify(body) }), { key: "demo", call: async (a, x, i) => run(s, x, i) }); return { method, path, body: body || null, status: r.status, answer: await r.json() }; };
+const steps = [], step = async (story, title, why, ...a) => { const r = await api(...a); steps.push({ story, title, why, ...r }); return r.answer; };
+await step("S6.1", "Ask for open times", "Only real, future times come back.", "GET", "/slots");
+const h = await step("S6.2", "Hold Tuesday at 3 PM", "The time is kept for 5 minutes while the customer decides.", "POST", "/holds", { caseNumber: "CASE-1001", slotId: "tue-3pm-home" });
+await step("S6.2", "Someone else tries the same time", "They are told it is taken.", "POST", "/holds", { caseNumber: "CASE-1002", slotId: "tue-3pm-home" });
+await step("S6.3", "Book it", "The hold becomes a booking.", "POST", "/bookings", { holdId: h.id });
+await step("S6.3", "The same request arrives twice", "Still one booking, with the same answer.", "POST", "/bookings", { holdId: h.id });
+await step("S6.4", "Move it to Wednesday", "The new time is saved and the old one opens again.", "PATCH", "/bookings", { caseNumber: "CASE-1001", slotId: "wed-9am-shop" });
+await step("S6.5", "Someone sends a customer's name", "It is refused, and nothing is saved.", "POST", "/holds", { caseNumber: "CASE-1003", slotId: "tue-9am-shop", name: "Sample Name" });
+const rush = await Promise.all(Array.from({ length: 100 }, (_, i) => api("POST", "/holds", { caseNumber: `CASE-${2000 + i}`, slotId: "tue-9am-shop" })));
+const out = { steps, rush: { tried: 100, won: rush.filter(r => r.status === 201).length, refused: rush.filter(r => r.status === 409).length } };
+if (out.rush.won !== 1 || out.rush.refused !== 99 || steps.map(x => x.status).join() !== "200,201,409,200,200,200,400") throw new Error("Unexpected answers: " + JSON.stringify(out.rush) + steps.map(x => x.status));
+writeFileSync(new URL("../docs/demo.js", import.meta.url), "const DEMO = " + JSON.stringify(out) + ";\n"); console.log(out.rush, steps.map(x => `${x.story} ${x.status}`).join(", "));

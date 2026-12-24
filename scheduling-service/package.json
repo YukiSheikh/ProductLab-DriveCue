@@ -1,0 +1,6 @@
+{
+  "name": "drivecue-scheduling",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

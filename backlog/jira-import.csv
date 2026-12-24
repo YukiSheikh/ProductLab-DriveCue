@@ -1,0 +1,108 @@
+Issue Id,Issue Type,Summary,Parent,Description,Story Points,WSJF,Labels,Labels,Sprint goal
+1,Epic,F14 Stop the calls,,"Press 9, and automated calls end",,16.0,MVP,Reach,
+2,Epic,F2 Safety hand-off,,People in danger reach a person at once,,15.33,MVP,Case-and-Safety,
+3,Epic,F4 Permission and calling hours,,"Nobody gets a call they did not agree to, or at a bad hour",,13.67,MVP,Reach,
+4,Epic,F3 Family roles,,"The right adult decides, and private details stay private",,8.2,MVP,Case-and-Safety,
+5,Epic,"F1 Case, tier and deadline",,Every request starts with a clear promise and a clock,,6.8,MVP,Case-and-Safety,
+6,Epic,"F10 Retry, then a person",,No case goes quiet after missed calls,,6.0,MVP,Reach,
+7,Epic,F6 Open times and booking,,"Customers see real times, and no slot is sold twice",,5.75,MVP,Booking,
+8,Epic,F8 Text confirmation and changes,,"Fewer missed visits, and easy changes",,5.33,MVP,Booking,
+9,Epic,"F5 Who, when and how",,"AI suggests the best person, time and channel, with a reason",,5.12,MVP,Reach,
+10,Epic,F7 Phone booking (IVR),,Book a repair by pressing 1 or 2,,3.62,MVP,Booking,
+11,Epic,"F9 Repair at home, work or shop",,The repair fits the customer's day,,2.8,Later,Booking,
+12,Epic,F12 Service team view,,Staff see which promises are about to be missed,,2.0,Later,Case-and-Safety,
+13,Epic,F13 Cost approval,,The account owner approves extra costs,,1.8,Later,Case-and-Safety,
+14,Epic,F11 Learn the best time,,Each answered call makes the next one better timed,,0.54,Later,Reach,
+15,Story,S1.1 To report a car problem in my own words,5,"As a driver, I want to report a car problem in my own words, so that I don't have to know the right category.
+
+Acceptance criteria
+- Given: A driver writes 'my brakes are grinding'. When: the report is sent. Then: a case opens with a case number, the car and a short summary.",3,,MVP,Case-and-Safety,Safe start
+16,Story,S1.2 My case to get a tier and a deadline,5,"As a plan member, I want my case to get a tier and a deadline, so that I know when to expect help.
+
+Acceptance criteria
+- Given: A Standard plan and an unsafe car. When: the case opens. Then: the tier is Urgent and first contact is due within 1 hour.
+- Given: A Priority plan and worn wipers. When: the case opens. Then: the tier stays Priority.",3,,MVP,Case-and-Safety,Safe start
+17,Story,S2.1 To reach a person right away,2,"As a driver in danger, I want to reach a person right away, so that I'm not left waiting in a queue.
+
+Acceptance criteria
+- Given: The report mentions smoke, an accident or a dangerous spot. When: it is received. Then: it goes to a person and no repair times are offered.",2,,MVP,Case-and-Safety,Safe start
+18,Story,S2.2 To be asked if I'm safe first,2,"As a driver calling from the road, I want to be asked if I'm safe first, so that help comes before paperwork.
+
+Acceptance criteria
+- Given: A customer calls in. When: the call starts. Then: 'Are you somewhere safe?' is the first question.
+- Given: The answer is no. When: the key is pressed. Then: a person joins the call.",2,,MVP,Case-and-Safety,Safe start
+19,Story,S3.1 To set who can book for each car,4,"As a account owner, I want to set who can book for each car, so that the right adult is contacted.
+
+Acceptance criteria
+- Given: A car has a main driver who is an adult. When: a case opens for that car. Then: the reporter is first, then the main driver, then the owner.",3,,MVP,Case-and-Safety,Safe start
+20,Story,S3.2 My teen never to be contacted by the agent,4,"As a parent, I want my teen never to be contacted by the agent, so that an adult always handles the repair.
+
+Acceptance criteria
+- Given: The reporter is under 18. When: outreach is planned. Then: only the account owner is contacted.",2,,MVP,Case-and-Safety,Safe start
+21,Story,S3.3 My schedule and cases kept private,4,"As a family member, I want my schedule and cases kept private, so that others on the plan can't see them.
+
+Acceptance criteria
+- Given: Two adults share a plan. When: one asks about the other's case. Then: no details are shared.",3,,MVP,Case-and-Safety,Reach the right person
+22,Story,S4.1 Automated calls only if I agreed to them,3,"As a customer, I want automated calls only if I agreed to them, so that I stay in control.
+
+Acceptance criteria
+- Given: No saved permission. When: outreach is planned. Then: no automated call is made.",2,,MVP,Reach,Safe start
+23,Story,S4.2 Calls only between 9 AM and 8 PM my time,3,"As a customer, I want calls only between 9 AM and 8 PM my time, so that I'm not disturbed.
+
+Acceptance criteria
+- Given: It is 9 PM where the customer is. When: outreach is planned. Then: the call waits until 9 AM or later, their time.",2,,MVP,Reach,Safe start
+24,Story,S5.1 To be contacted when I'm likely awake,9,"As a night-shift worker, I want to be contacted when I'm likely awake, so that I can actually answer.
+
+Acceptance criteria
+- Given: The profile says nights, Monday to Thursday. When: a time is suggested on Tuesday. Then: it is after 3 PM, with a reason.",5,,MVP,Reach,Reach the right person
+25,Story,S5.2 My stated preference to win over any guess,9,"As a customer, I want my stated preference to win over any guess, so that I don't have to repeat myself.
+
+Acceptance criteria
+- Given: The customer said 'text after 5' and works as a teacher. When: outreach is planned. Then: it is a text after 5 PM.",3,,MVP,Reach,Reach the right person
+26,Story,S6.1 To see only real open times,7,"As a customer, I want to see only real open times, so that I don't pick one that is gone.
+
+Acceptance criteria
+- Given: A slot is booked, held or in the past. When: open times are requested. Then: that slot is not shown.",3,,MVP,Booking,Booking service
+27,Story,S6.2 A time held while I decide,7,"As a customer, I want a time held while I decide, so that nobody takes it during my call.
+
+Acceptance criteria
+- Given: A slot is held. When: another customer tries to hold it. Then: they are told it is taken.
+- Given: 5 minutes pass without a booking. When: open times are requested. Then: the slot is open again.",3,,MVP,Booking,Booking service
+28,Story,S6.3 My booking to be mine alone,7,"As a customer, I want my booking to be mine alone, so that I don't arrive to find two cars in one slot.
+
+Acceptance criteria
+- Given: Two customers go for the same slot at once. When: both requests arrive. Then: exactly one is booked.
+- Given: The same request is sent twice. When: both arrive. Then: there is one booking.",5,,MVP,Booking,Booking service
+29,Story,S6.4 To change or cancel my time,7,"As a customer, I want to change or cancel my time, so that a new plan doesn't mean starting over.
+
+Acceptance criteria
+- Given: A booking moves to a free slot. When: the change is saved. Then: the old slot opens again.
+- Given: The new slot is taken. When: a change is tried. Then: the old booking stays.",3,,MVP,Booking,Booking service
+30,Story,S6.5 The booking service to store no personal details,7,"As a customer, I want the booking service to store no personal details, so that a leak can't expose me.
+
+Acceptance criteria
+- Given: A request includes a name or phone number. When: it is sent. Then: it is refused and nothing is saved.",2,,MVP,Booking,Booking service
+31,Story,S7.1 To pick a time with one key,10,"As a customer on a call, I want to pick a time with one key, so that I can book in under two minutes.
+
+Acceptance criteria
+- Given: Two open times are read out. When: the customer presses 1. Then: the first time is read back and booked.",5,,MVP,Booking,Book by phone
+32,Story,S7.2 To prove who I am before hearing details,10,"As a customer on a call, I want to prove who I am before hearing details, so that a stranger can't learn about my case.
+
+Acceptance criteria
+- Given: Someone answers. When: no code has been entered. Then: the call shares no case details.",3,,MVP,Booking,Book by phone
+33,Story,S8.1 A text with my time and place,8,"As a customer, I want a text with my time and place, so that I don't have to remember it.
+
+Acceptance criteria
+- Given: A repair is booked. When: the booking is saved. Then: a text shows the time, place and how to change it.",2,,MVP,Booking,Book by phone
+34,Story,S10.1 A text with times to choose from,6,"As a customer who missed a call, I want a text with times to choose from, so that I can reply when I'm free.
+
+Acceptance criteria
+- Given: A call is not answered. When: the attempt ends. Then: a text offers open times and shares no case details.",3,,MVP,Reach,Reach the right person
+35,Story,S10.2 A person to take over after 3 tries in 2 days,6,"As a service manager, I want a person to take over after 3 tries in 2 days, so that no case goes quiet.
+
+Acceptance criteria
+- Given: Three tries have failed. When: the third one ends. Then: the case goes to a person with its history.",2,,MVP,Reach,Reach the right person
+36,Story,S14.1 To stop automated calls by pressing 9,1,"As a customer, I want to stop automated calls by pressing 9, so that I'm in control.
+
+Acceptance criteria
+- Given: The customer presses 9. When: the call ends. Then: permission is removed and no later automated call is made.",1,,MVP,Reach,Reach the right person

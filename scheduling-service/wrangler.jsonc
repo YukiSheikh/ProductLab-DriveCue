@@ -1,0 +1,8 @@
+{
+  "name": "drivecue-scheduling",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": { "bindings": [{ "name": "AREAS", "class_name": "RepairArea" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RepairArea"] }]
+  // API_KEY is a secret. Set it with: npx wrangler secret put API_KEY
+}
