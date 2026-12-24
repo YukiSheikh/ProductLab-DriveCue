@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>DC_Service_Due__c</fullName><description>DriveCue demo, made-up data</description><label>Maintenance Due</label><type>Date</type></CustomField>

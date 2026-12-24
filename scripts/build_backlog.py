@@ -10,13 +10,15 @@ USE_CASES = [
  ("UC4", "The office worker", "Can't leave work, but the office has parking.", "A mechanic comes to the office for a small job."),
  ("UC5", "The missed calls", "Three calls, three voicemails, no repair.", "A text with real times to pick from, then a person if that fails."),
  ("UC6", "The change of plan", "Booked Tuesday, but now a school event is on.", "Change the time in under a minute, without losing a place in line."),
+ ("UC7", "The silent repair", "The car went in this morning. Nobody has said a word since.", "A live timeline, from the driver on the way to ready for pickup."),
+ ("UC8", "The overdue oil change", "Maintenance was due three weeks ago. Nobody noticed until the car broke down.", "A check engine light on the account, and a friendly call before it breaks."),
 ]
 SERVICES = [
- ("Case", "Opens cases, sets the tier, tracks deadlines", "Part of the case platform", "Case and Safety"),
- ("Household", "Knows family members, cars, roles and permissions", "Part of the case platform", "Case and Safety"),
- ("Outreach", "Picks who to contact, when and how", "Part of the case platform, with AI", "Reach"),
+ ("Case", "Opens cases, sets the tier, tracks deadlines", "Salesforce Service Cloud", "Case and Safety"),
+ ("Household", "Knows family members, cars, roles and permissions", "Salesforce Service Cloud", "Case and Safety"),
+ ("Outreach", "Picks who to contact, when and how, and briefs the rep", "Salesforce Service Cloud, with its built-in AI", "Reach"),
  ("Scheduling", "Shows open times, holds them and books them", "Its own microservice", "Booking"),
- ("Phone", "Runs the call, the keypad and the texts", "Simulated on the page", "Booking"),
+ ("Phone", "Runs the call, the keypad and the texts", "Simulated: no phone line is connected", "Booking"),
 ]
 PODS = [
  ("Case and Safety", "Cases open fast, and nobody unsafe waits in a queue", "Safety cases sent to a person: 100%", "Product owner, 2 engineers, 1 tester"),
@@ -33,12 +35,20 @@ F = [
  ("F6", "Open times and booking", "Customers see real times, and no slot is sold twice", "Scheduling", "UC1 UC4 UC6", 20, 13, 13, 8, 1, "F1"),
  ("F7", "Phone booking (IVR)", "Book a repair by pressing 1 or 2", "Phone", "UC1 UC5", 13, 8, 8, 8, 1, "F4 F6"),
  ("F8", "Text confirmation and changes", "Fewer missed visits, and easy changes", "Phone", "UC5 UC6", 8, 5, 3, 3, 1, "F6"),
- ("F9", "Repair at home, work or shop", "The repair fits the customer's day", "Scheduling", "UC4", 8, 3, 3, 5, 0, "F6"),
+ ("F9", "Bring it in, pickup or mechanic visit", "The customer picks how the car is serviced, and unsafe cars are never driven in", "Scheduling", "UC3 UC4", 8, 3, 3, 5, 1, "F6"),
  ("F10", "Retry, then a person", "No case goes quiet after missed calls", "Outreach", "UC5", 5, 8, 5, 3, 1, "F4 F5"),
  ("F11", "Learn the best time", "Each answered call makes the next one better timed", "Outreach", "UC1 UC5", 1, 1, 5, 13, 0, "F5 F7"),
- ("F12", "Service team view", "Staff see which promises are about to be missed", "Case", "UC3 UC5", 8, 5, 3, 8, 0, "F1"),
+ ("F12", "Home dashboards for reps and managers", "Staff see which promises are about to be missed", "Case", "UC3 UC5", 8, 5, 3, 8, 1, "F1"),
  ("F13", "Cost approval", "The account owner approves extra costs", "Household", "UC2", 5, 3, 1, 5, 0, "F3"),
  ("F14", "Stop the calls", "Press 9, and automated calls end", "Outreach", "UC5", 3, 5, 8, 1, 1, "F4"),
+ ("F15", "AI brief and next steps", "Reps know what to say and do, without reading the whole case", "Outreach", "UC1 UC3 UC5", 8, 5, 5, 5, 1, "F5"),
+ ("F16", "Calendar help for reps", "Each call lands at a time that suits the customer and the rep", "Outreach", "UC1 UC4 UC5", 8, 8, 3, 5, 1, "F5"),
+ ("F17", "Roles for reps and managers", "Reps work their own cases, and managers balance the team", "Case", "UC3 UC5", 5, 5, 13, 3, 1, "F1"),
+ ("F18", "Customer portal", "Customers see where things stand without calling", "Case", "UC2 UC5 UC6", 8, 5, 5, 5, 1, "F1 F3"),
+ ("F19", "Live service timeline", "Customers know where their car is without calling", "Case", "UC7", 8, 5, 3, 5, 1, "F6 F18"),
+ ("F20", "Check engine light for overdue cars", "Overdue maintenance is caught before the car breaks down", "Household", "UC2 UC8", 8, 5, 5, 3, 1, "F3"),
+ ("F21", "AI analysis on any page", "Staff see what matters first, with actions they can approve", "Case", "UC3 UC5 UC8", 8, 3, 3, 5, 1, "F12"),
+ ("F22", "Case trends, this year and last", "Managers see what is growing and what to change", "Case", "UC7 UC8", 5, 1, 5, 5, 1, "F17"),
 ]
 # id, as a, I want, so that, points, tests (given | when | then), depends on
 S = [
@@ -64,7 +74,29 @@ S = [
  ("S10.1", "customer who missed a call", "a text with times to choose from", "I can reply when I'm free", 3, ["A call is not answered | the attempt ends | a text offers open times and shares no case details"], "S6.1"),
  ("S10.2", "service manager", "a person to take over after 3 tries in 2 days", "no case goes quiet", 2, ["Three tries have failed | the third one ends | the case goes to a person with its history"], ""),
  ("S14.1", "customer", "to stop automated calls by pressing 9", "I'm in control", 1, ["The customer presses 9 | the call ends | permission is removed and no later automated call is made"], ""),
+ ("S15.1", "service rep", "clear next steps on every case", "I know what to do first", 3, ["The AI has planned a case | I open it | I see 2 to 6 steps, each owned by the AI, a rep or the shop"], "S1.1"),
+ ("S15.2", "customer", "my car problem kept out of the first sentence", "a stranger who answers learns nothing", 2, ["The AI writes an opening line that names the problem | it is checked | it is refused and written again"], "S15.1"),
+ ("S16.1", "service rep", "each call placed on my calendar at a good time", "I don't have to work it out", 3, ["Two customers are best reached at the same time | both are planned | the second one moves to the next free 15 minutes that suits them"], "S15.1"),
+ ("S16.2", "service rep", "help finding a repair time on the call", "I can book it in one go", 5, ["The customer says 'after I pick up the kids at 4' | I type it in | the first open time after 4 PM is picked and read back"], "S16.1"),
+ ("S17.1", "service rep", "to see and work only my own cases", "customer details stay with the people who need them", 3, ["A case belongs to another rep | I try to book it | it is refused", "I open one of my cases | I try to change its tier | I can't"], "S1.1"),
+ ("S17.2", "service manager", "to see the whole team and move cases", "nobody's queue goes past its deadline", 3, ["A rep has too many calls | I move a case to another rep | the case and its calendar entry move together, clear of that rep's other calls"], "S17.1 S16.1"),
+ ("S18.1", "customer", "to see my requests, times and progress", "I don't have to call to ask", 3, ["Two adults share a plan | one who is not the owner signs in | they see only their own requests, and never the rep's notes"], "S1.1 S3.1"),
+ ("S18.2", "customer", "to set how and when you reach me", "you follow my wishes, not a guess", 2, ["I turn off calls and write 'after 7 PM' | I save it | the next plan uses it"], "S18.1"),
+ ("S18.3", "customer", "to ask for help from the portal", "I can do it at any hour", 3, ["I choose my car and describe the problem | I send it | I get a request number and the case reaches the planner"], "S18.1"),
+ ("S9.1", "customer", "to choose between bringing the car in, a pickup and a mechanic visit", "the repair fits my day", 3, ["The brakes are grinding | the choices are shown | bringing the car in is not one of them", "I say 'can someone come to my house' on the call | the job is small | the agent offers times for a mechanic visit"], "S6.1"),
+ ("S12.1", "service rep", "a home page with my day on it", "I start with the most urgent customer", 3, ["I have cases due within the hour | I open DriveCue | I see how many, and who to contact next"], "S17.1"),
+ ("S12.2", "service manager", "a home page with the whole team on it", "I can step in before a deadline is missed", 3, ["Two reps have open cases | I open DriveCue | I see each rep's load", "A rep asks for the team numbers | the request arrives | they get only their own"], "S17.2"),
+ ("S19.1", "customer", "a timeline of my repair", "I know where my car is", 3, ["My car is being picked up | I open the portal | I see driver on the way, received, being fixed, washing, ready and back with me, with the current step marked"], "S18.1 S9.1"),
+ ("S19.2", "shop worker", "to type a plain note and have the customer updated", "I can keep working", 3, ["The note says 'brakes done, giving it a rinse' | AI reads it | the step becomes washing and the customer gets one friendly sentence", "The AI suggests a step that skips ahead or goes back | it is checked | nothing changes"], "S19.1"),
+ ("S20.1", "service rep", "a check engine light on cars past due for maintenance", "I can bring it up while we talk", 2, ["A car is past its date or its miles | I open the home page or the case | I see the light and how late it is, in words", "A car is up to date | I open the case | there is no light"], "S1.1"),
+ ("S20.2", "customer", "to see the light on my own cars", "I can book before something breaks", 1, ["My car is past due | I open the portal | I see the light next to that car"], "S20.1 S18.1"),
+ ("S21.1", "service rep", "AI to tell me what stands out on the page I'm on", "I don't have to compare lists myself", 5, ["I ask for an analysis | the AI uses a number that is not on the page | that sentence is left out", "The AI is busy | I ask for an analysis | I'm told so, and the page's own numbers stay"], "S12.1 S20.1"),
+ ("S21.2", "service manager", "to approve each action the AI suggests", "a person stays in charge", 3, ["The AI suggests moving a case | I approve it | it moves", "A rep tries the same action | it is sent | it is refused"], "S21.1 S17.2"),
+ ("S22.1", "service manager", "this year's cases compared with last year's", "I can see what is growing", 3, ["The year is not over | I open the trends | both years stop at the same date"], "S17.2"),
+ ("S22.2", "service manager", "ideas to improve the business, each with its evidence", "I can test the best one", 3, ["The AI suggests an idea whose numbers were not counted | it is checked | the idea is left out"], "S22.1"),
 ]
+# Stories that work today. The phone call is a simulation: no phone line or text service is connected.
+BUILT = set("S1.1 S1.2 S2.1 S3.1 S3.2 S4.1 S4.2 S5.1 S5.2 S6.1 S6.2 S6.3 S6.4 S6.5 S7.1 S7.2 S10.2 S14.1 S15.1 S15.2 S16.1 S16.2 S17.1 S17.2 S18.1 S18.2 S18.3 S9.1 S12.1 S12.2 S19.1 S19.2 S20.1 S20.2 S21.1 S21.2 S22.1 S22.2".split())
 INVEST = [
  ("Independent", "Can be built in any order where possible", "Stories that need another one first say so"),
  ("Negotiable", "States the need, not the design", "Screens and wording are left open"),
@@ -74,10 +106,14 @@ INVEST = [
  ("Testable", "Has a clear pass or fail", "Each has at least one Given, When, Then"),
 ]
 SPRINTS = [
- ("Now", "Booking service", "S6.1 S6.2 S6.3 S6.4 S6.5", "It is the one piece that does not need ServiceNow, so it can start early."),
- ("Sprint 1", "Safe start", "S1.1 S1.2 S2.1 S2.2 S3.1 S3.2 S4.1 S4.2", "Highest scores, plus the case record everything else needs."),
- ("Sprint 2", "Reach the right person", "S3.3 S5.1 S5.2 S10.1 S10.2 S14.1", "Outreach needs family roles and permission first."),
- ("Sprint 3", "Book by phone", "S7.1 S7.2 S8.1", "The call needs real open times and the safety rules."),
+ ("Step 1", "Booking service", "S6.1 S6.2 S6.3 S6.4 S6.5", "It is the one piece that does not depend on the case platform, so it can start early."),
+ ("Step 2", "Safe start", "S1.1 S1.2 S2.1 S2.2 S3.1 S3.2 S4.1 S4.2", "Highest scores, plus the case record everything else needs."),
+ ("Step 3", "Reach the right person", "S3.3 S5.1 S5.2 S10.1 S10.2 S14.1", "Outreach needs family roles and permission first."),
+ ("Step 4", "Book by phone", "S7.1 S7.2 S8.1", "The call needs real open times and the safety rules."),
+ ("Step 5", "Help the rep", "S15.1 S15.2 S16.1 S16.2", "A brief is only as good as the plan behind it."),
+ ("Step 6", "Open it to the team and customers", "S17.1 S17.2 S18.1 S18.2 S18.3", "Roles come before more people get in."),
+ ("Step 7", "Keep the customer posted", "S9.1 S19.1 S19.2", "The timeline depends on how the car is serviced."),
+ ("Step 8", "See what matters and improve", "S12.1 S12.2 S20.1 S20.2 S21.1 S21.2 S22.1 S22.2", "Dashboards need real cases to show."),
 ]
 
 def feats():
@@ -92,7 +128,7 @@ def stories():
     out = []
     for s in S:
         d = dict(zip("id who want why points tests needs".split(), s)); d["feature"] = "F" + d["id"][1:].split(".")[0]
-        d["tests"] = [dict(zip(("given", "when", "then"), [p.strip() for p in t.split("|")])) for t in d["tests"]]; d["needs"] = d["needs"].split(); out.append(d)
+        d["tests"] = [dict(zip(("given", "when", "then"), [p.strip() for p in t.split("|")])) for t in d["tests"]]; d["needs"] = d["needs"].split(); d["built"] = d["id"] in BUILT; out.append(d)
     return out
 
 def check(fs, ss):
@@ -109,6 +145,7 @@ def check(fs, ss):
     order = [x for sp in SPRINTS for x in sp[2].split()]; assert sorted(order) == sorted(sid)
     pos = {x: i for i, sp in enumerate(SPRINTS) for x in sp[2].split()}
     for s in ss: assert all(pos[n] <= pos[s["id"]] for n in s["needs"]), s["id"]
+    assert BUILT <= sid
     assert {u for f in fs for u in f["uses"]} == uc and {f["service"] for f in fs} == sv
 
 def main():
@@ -118,7 +155,7 @@ def main():
     a("## Use cases\n\n| | Use case | Today's problem | What good looks like |\n|---|---|---|---|"); [a(f"| {u[0]} | **{u[1]}** | {u[2]} | {u[3]} |") for u in USE_CASES]
     a("\n## Features, ranked by WSJF\n\nWSJF (Weighted Shortest Job First) puts work first when waiting costs the most and the job is small.\n\n**WSJF = (customer and business value + time urgency + risk reduced) ÷ job size.** Scores use 1, 2, 3, 5, 8, 13 and 20. The smallest item in each column is a 1, and the rest are compared with it.\n\n| Rank | Feature | Value | Time | Risk | Cost of delay | Size | WSJF | Release |\n|---|---|---|---|---|---|---|---|---|")
     [a(f"| {i} | **{f['id']} {f['name']}** | {f['value']} | {f['time']} | {f['risk']} | {f['cod']} | {f['size']} | **{f['wsjf']:.1f}** | {'MVP' if f['mvp'] else 'Later'} |") for i, f in enumerate(fs, 1)]
-    a("\n**The ranking is not the build order.** F14 scores highest but needs F4 first, and almost everything needs the case record in F1. The booking service (F6) starts first because it is the one piece that does not need ServiceNow.\n")
+    a("\n**The ranking is not the build order.** F14 scores highest but needs F4 first, and almost everything needs the case record in F1. The booking service (F6) starts first because it is the one piece that does not depend on the case platform.\n")
     a("## Services and the features they deliver\n\n| Service | Its job | How it is built | MVP features | Later | Pod |\n|---|---|---|---|---|---|")
     for s in SERVICES:
         g = lambda m: ", ".join(f"{f['id']} {f['name']}" for f in sorted(fs, key=lambda f: int(f["id"][1:])) if f["service"] == s[0] and f["mvp"] == m) or "None"
@@ -133,7 +170,7 @@ def main():
         a(f"\n### {f['id']} {f['name']} ({pts(f['id'])} points)\n\n{f['benefit']}.")
         for s in ss:
             if s["feature"] != f["id"]: continue
-            a(f"\n**{s['id']}** As a {s['who']}, I want {s['want']}, so that {s['why']}. *{s['points']} points{', needs ' + ', '.join(s['needs']) if s['needs'] else ''}*\n")
+            a(f"\n**{s['id']}** As a {s['who']}, I want {s['want']}, so that {s['why']}. *{s['points']} points{', needs ' + ', '.join(s['needs']) if s['needs'] else ''}{', built' if s['built'] else ', not built yet'}*\n")
             [a(f"- **Given** {t['given'][0].lower() + t['given'][1:] if t['given'][:2] in ('A ', 'An', 'Tw', 'Th', 'No', 'It', 'So') else t['given']}, **when** {t['when']}, **then** {t['then']}.") for t in s["tests"]]
     (ROOT / "BACKLOG.md").write_text("\n".join(L) + "\n")
     with open(ROOT / "backlog/jira-import.csv", "w", newline="") as h:

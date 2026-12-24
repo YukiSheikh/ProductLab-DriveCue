@@ -1,0 +1,10 @@
+<template><div class="wrap">
+<div class="top"><h1>{title}</h1><p>{today}</p></div><p class="note" role="status" lwc:if={note}>{note}</p>
+<template lwc:if={b}>
+<dl class="nums"><template for:each={nums} for:item="n"><div key={n.label} class={n.css}><dt>{n.label}</dt><dd>{n.value}</dd></div></template></dl>
+<div class="cols"><div class="col">
+  <section class="box"><h2>Next up</h2><p lwc:if={noNext} class="soft">No outreach waiting.</p><ul><template for:each={next} for:item="r"><li key={r.id}><a href={r.url}><strong>{r.title}</strong></a><span class="soft">{r.summary}</span><span class="right">{r.when}</span></li></template></ul></section>
+  <section class="box" lwc:if={team}><h2>Work by rep</h2><ul class="bars"><template for:each={loads} for:item="l"><li key={l.id}><span class="nm">{l.name}</span><span class="track"><span class="bar" style={l.style}></span></span><strong>{l.open}</strong><span class="soft">{l.note}</span></li></template></ul></section>
+</div><div class="col">
+  <section class="box"><h2>Cars past due for maintenance</h2><p lwc:if={noCars} class="soft">Every car is up to date.</p><ul><template for:each={b.cars} for:item="c"><li key={c.id} class="car"><span><strong>{c.name}</strong><span class="soft who">{c.driver}, {c.family}</span></span><c-drive-cue-light why={c.why}></c-drive-cue-light><span class="soft" lwc:if={c.caseNumber}>Case {c.caseNumber} is open</span></li></template></ul></section>
+</div></div></template></div></template>

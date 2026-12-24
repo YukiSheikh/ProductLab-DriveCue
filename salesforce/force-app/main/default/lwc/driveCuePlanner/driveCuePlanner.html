@@ -1,0 +1,41 @@
+<template><div class="wrap">
+<header><div><h1>Who to reach next</h1><p>The AI plans the time, writes the brief and offers appointment times. You talk to the customer.</p></div><div class="acts"><span class="role">{role}</span><button class="main" onclick={toggleNew}>New case</button></div></header>
+<div class="team" lwc:if={manager}><button class={mineCss} aria-pressed={minePressed} onclick={showMine}>My cases</button><button class={teamCss} aria-pressed={teamPressed} onclick={showTeam}>Whole team</button>
+  <ul lwc:if={team}><template for:each={teamLoad} for:item="w"><li key={w.name}><strong>{w.name}</strong> {w.open} open, {w.late} close to the deadline</li></template></ul></div>
+<section class="new" lwc:if={showNew}>
+  <lightning-combobox label="Who is reporting it?" value={newWho} options={cars} onchange={setWho}></lightning-combobox>
+  <lightning-textarea label="What did they say?" value={newText} onchange={setText} max-length="1000"></lightning-textarea>
+  <button class="main" onclick={sendNew} disabled={busy}>Open case and plan it</button>
+</section>
+<p class="note" role="status" lwc:if={note}>{note}</p>
+<div class="cols">
+  <nav aria-label="Outreach list">
+    <p lwc:if={empty} class="muted">No open cases. Choose New case to add one.</p>
+    <template for:each={groups} for:item="g"><div key={g.name}><h2>{g.name}</h2>
+      <template for:each={g.rows} for:item="r"><button key={r.id} data-id={r.id} class={r.css} onclick={pick} aria-current={r.on}>
+        <span class="time">{r.when}</span><span class="body"><strong>{r.title}</strong><span>{r.summary}</span></span><span class={r.tierCss}>{r.tier}</span></button></template></div></template>
+  </nav>
+  <article lwc:if={sel}>
+    <div class="top"><div><h2>{sel.title}</h2><p class="muted">Case {sel.caseNumber} · {sel.car} · {sel.owner}</p><c-drive-cue-light lwc:if={sel.light} why={sel.light}></c-drive-cue-light></div><a href={sel.url} target="_blank">Open case</a></div>
+    <p class="alert" lwc:if={sel.alert}>No ideal time before the deadline. A person should watch this one.</p>
+    <dl><div><dt>When</dt><dd>{sel.when}<small lwc:if={sel.theirTime}>Their time: {sel.theirTime}</small></dd></div><div><dt>Deadline</dt><dd>{sel.due}<small>{sel.tier} tier</small></dd></div><div><dt>Allowed</dt><dd>{sel.phoneOk}<small>{sel.triesText}</small></dd></div><div><dt>Repair at</dt><dd>{sel.placeText}</dd></div></dl>
+    <blockquote>{sel.message}</blockquote>
+    <template lwc:if={sel.opening}><h3>Open with</h3><p class="open">{sel.opening}</p></template>
+    <template lwc:if={sel.reason}><h3>Why this plan</h3><p>{sel.reason}</p></template>
+    <template lwc:if={sel.hasSteps}><h3>AI suggested next steps</h3><ol><template for:each={sel.steps} for:item="s"><li key={s.key}><span class={s.css}>{s.owner}</span><span>{s.step}</span></li></template></ol></template>
+    <template lwc:if={sel.avoid}><h3>Avoid</h3><p>{sel.avoid}</p></template>
+    <template lwc:if={sel.handoff}><h3>If someone else takes over</h3><p>{sel.handoff}</p></template>
+    <section class="assist" lwc:if={manager}><h3>Move to another rep</h3><div class="move"><lightning-combobox label="Rep" variant="label-hidden" value={sel.ownerId} options={reps} onchange={setRep}></lightning-combobox><button class="plain" onclick={move} disabled={busy}>Move case</button></div></section>
+    <section class="assist" lwc:if={sel.canBook}><h3>Scheduling assistant</h3>
+      <p>How would they like the car serviced?</p><div class="chips"><template for:each={ways} for:item="w"><button key={w.value} data-w={w.value} class={w.css} aria-pressed={w.on} onclick={setWay} disabled={busy}>{w.label}</button></template></div>
+      <div class="move"><lightning-input label="Or type what they say" placeholder="I can't leave work, can you come get it?" value={wayWords} onchange={setWayWords}></lightning-input><button class="plain" onclick={hearWay} disabled={busy}>Work it out</button></div>
+      <button class="main" onclick={suggest} disabled={busy}>Find times that fit</button><button class="plain" onclick={noAnswer} disabled={busy}>No answer</button>
+      <template lwc:if={hasTimes}><p>Offer these:</p><div class="chips"><template for:each={times} for:item="t"><button key={t.value} data-v={t.value} class={t.css} aria-pressed={t.on} onclick={choose}>{t.label}</button></template></div>
+        <lightning-input label="Or type what the customer says" placeholder="After I pick up the kids at 4" value={words} onchange={setWords}></lightning-input>
+        <button class="plain" onclick={hear} disabled={busy}>Work out what they mean</button></template>
+      <div class="confirm" lwc:if={chosen}><p>Read it back: <strong>{chosen.label}</strong></p><button class="main" onclick={book} disabled={busy}>They said yes, book it</button></div>
+    </section>
+    <section class="assist" lwc:if={sel.stage}><h3>Service timeline</h3><ol class="line"><template for:each={stages} for:item="s"><li key={s.code} class={s.css} aria-current={s.mark}><strong>{s.name}</strong> <span class="soft2" lwc:if={s.at}>{s.at}</span><span class="msg" lwc:if={s.message}>{s.message}</span></li></template></ol>
+      <template lwc:if={moving}><lightning-input label="What's happening with the car?" placeholder="Brakes done, giving it a rinse" value={shop} onchange={setShop}></lightning-input><button class="main" onclick={tell} disabled={busy}>Update the customer</button><button class="plain" onclick={nextStage} disabled={busy}>Next step</button></template></section>
+  </article>
+</div></div></template>

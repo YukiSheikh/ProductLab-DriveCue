@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>DC_AI_Next_Steps__c</fullName><description>DriveCue demo, made-up data</description><label>AI Suggested Next Steps</label><length>4000</length><type>LongTextArea</type><visibleLines>6</visibleLines></CustomField>

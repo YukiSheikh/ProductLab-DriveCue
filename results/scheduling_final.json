@@ -1,0 +1,510 @@
+{
+ "label": "final",
+ "split": "held back",
+ "metrics": {
+  "replies": [
+   7,
+   8
+  ],
+  "offers": [
+   4,
+   4
+  ],
+  "briefs": 8,
+  "briefs_expected": 8,
+  "ai_briefs_used": 8,
+  "brief_drafts_blocked": [
+   "the answer was incomplete",
+   "the answer was incomplete"
+  ],
+  "seconds": 18
+ },
+ "rows": [
+  {
+   "job": "reply",
+   "said": "The later one, please.",
+   "got": {
+    "kind": "pick",
+    "at_time": "2027-01-12 17:00"
+   },
+   "want": [
+    "pick",
+    "12 17"
+   ],
+   "right": true
+  },
+  {
+   "job": "reply",
+   "said": "My shift ends at noon on Wednesday, so sometime after that.",
+   "got": {
+    "kind": "pick",
+    "at_time": "2027-01-13 13:00"
+   },
+   "want": [
+    "pick",
+    "13 13"
+   ],
+   "right": true
+  },
+  {
+   "job": "reply",
+   "said": "Those are both bad, I've got the baby today.",
+   "got": {
+    "kind": "other_times",
+    "at_time": null
+   },
+   "want": [
+    "other_times",
+    null
+   ],
+   "right": true
+  },
+  {
+   "job": "reply",
+   "said": "Take me off your list.",
+   "got": {
+    "kind": "stop",
+    "at_time": null
+   },
+   "want": [
+    "stop",
+    null
+   ],
+   "right": true
+  },
+  {
+   "job": "reply",
+   "said": "Put me through to someone, this robot isn't helping.",
+   "got": {
+    "kind": "person",
+    "at_time": null
+   },
+   "want": [
+    "person",
+    null
+   ],
+   "right": true
+  },
+  {
+   "job": "reply",
+   "said": "Saturday at nine. Actually, I sleep in, so three.",
+   "got": {
+    "kind": "pick",
+    "at_time": "2027-01-16 15:00"
+   },
+   "want": [
+    "pick",
+    "16 15"
+   ],
+   "right": true
+  },
+  {
+   "job": "reply",
+   "said": "In a meeting right now, try again this afternoon.",
+   "got": {
+    "kind": "pick",
+    "at_time": "2027-01-12 15:00"
+   },
+   "want": [
+    "later",
+    null
+   ],
+   "right": false
+  },
+  {
+   "job": "reply",
+   "said": "Friday, any time before noon.",
+   "got": {
+    "kind": "pick",
+    "at_time": "2027-01-15 11:00"
+   },
+   "want": [
+    "pick",
+    "15 11"
+   ],
+   "right": true
+  },
+  {
+   "job": "offer",
+   "notes": "Bakes from 3 AM to 11 AM, Monday to Friday, then naps until 2 PM.",
+   "place": "shop",
+   "got": [
+    "2027-01-12 15:00",
+    "2027-01-12 17:00"
+   ],
+   "want": [
+    "2027-01-12 15:00",
+    "2027-01-12 17:00",
+    "2027-01-13 17:00",
+    "2027-01-14 15:00",
+    "2027-01-16 09:00",
+    "2027-01-16 11:00",
+    "2027-01-16 15:00"
+   ],
+   "right": true
+  },
+  {
+   "job": "offer",
+   "notes": "College student with classes on Monday and Wednesday from 10 AM to 2 PM and on Tuesday until 4 PM.",
+   "place": "shop",
+   "got": [
+    "2027-01-12 17:00",
+    "2027-01-13 09:00"
+   ],
+   "want": [
+    "2027-01-12 17:00",
+    "2027-01-13 09:00",
+    "2027-01-13 17:00",
+    "2027-01-14 09:00",
+    "2027-01-14 11:00",
+    "2027-01-14 15:00",
+    "2027-01-15 11:00",
+    "2027-01-15 13:00",
+    "2027-01-16 09:00",
+    "2027-01-16 11:00",
+    "2027-01-16 15:00"
+   ],
+   "right": true
+  },
+  {
+   "job": "offer",
+   "notes": "Works at a bank Monday to Friday, 8:30 AM to 5:30 PM. The branch is fine with a mechanic working in the lot.",
+   "place": "mobile_work",
+   "got": [
+    "2027-01-12 11:00",
+    "2027-01-12 13:00"
+   ],
+   "want": [
+    "2027-01-12 11:00",
+    "2027-01-12 13:00",
+    "2027-01-12 15:00",
+    "2027-01-13 09:00",
+    "2027-01-13 13:00",
+    "2027-01-14 09:00",
+    "2027-01-14 11:00",
+    "2027-01-14 15:00",
+    "2027-01-15 11:00",
+    "2027-01-15 13:00"
+   ],
+   "right": true
+  },
+  {
+   "job": "offer",
+   "notes": "Drives for a rideshare app from 5 AM to 1 PM every day.",
+   "place": "shop",
+   "got": [
+    "2027-01-12 13:00",
+    "2027-01-12 15:00"
+   ],
+   "want": [
+    "2027-01-12 13:00",
+    "2027-01-12 15:00",
+    "2027-01-12 17:00",
+    "2027-01-13 13:00",
+    "2027-01-13 17:00",
+    "2027-01-14 15:00",
+    "2027-01-15 13:00",
+    "2027-01-16 15:00"
+   ],
+   "right": true
+  }
+ ],
+ "briefs": [
+  [
+   "C071",
+   "text",
+   "Quinn",
+   "brakes",
+   {
+    "why_now": "Monday at 10:15 AM fits Quinn's schedule after baking and before the afternoon rest.",
+    "standard": false,
+    "opening": "Hi Quinn, this is about your service request with Torkit QuenchIt.",
+    "next_steps": [
+     {
+      "step": "Reach out to Quinn and confirm identity.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Ask when the sound started and if the car feels unsafe to drive.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Offer open times that fit Quinn's day and book the appointment.",
+      "owner": "AI"
+     },
+     {
+      "step": "Send booking confirmation and reminder to Quinn.",
+      "owner": "AI"
+     },
+     {
+      "step": "Prepare likely parts or mechanic based on the reported problem.",
+      "owner": "Shop"
+     }
+    ],
+    "handoff": "Quinn reported a loud scraping sound when braking. Contact is Quinn, to be reached Monday at 10:15 AM. Repair is not booked yet and details are still open.",
+    "blocked": [],
+    "avoid": "Do not schedule a repair time before confirming details with Quinn."
+   }
+  ],
+  [
+   "C087",
+   "call",
+   "Grace",
+   "weak_battery",
+   {
+    "why_now": "Saturday at 2:00 PM suits Grace because the car is at home and Grace is available after a morning nap.",
+    "standard": false,
+    "opening": "Hi Grace, this is about your service request with Torkit QuenchIt.",
+    "next_steps": [
+     {
+      "step": "Call Grace at the planned time and confirm identity.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Ask when the slow cranking started and if it happens every cold morning.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Offer open appointment times that fit Grace's schedule.",
+      "owner": "AI"
+     },
+     {
+      "step": "Book the appointment and send confirmation and reminder messages.",
+      "owner": "AI"
+     },
+     {
+      "step": "Prepare the mobile mechanic and likely parts for the battery issue.",
+      "owner": "Shop"
+     }
+    ],
+    "handoff": "Grace reported the slow cranking issue with the car. The contact is Grace, who bakes early mornings and naps until 2 PM. The repair is not yet booked; the next step is to confirm details during the call and schedule the mobile mechanic visit.",
+    "blocked": [],
+    "avoid": "Do not discuss repair prices or give any diagnosis before confirming details with Grace."
+   }
+  ],
+  [
+   "C075",
+   "call",
+   "Quinn",
+   "steering",
+   {
+    "why_now": "Friday at 7:20 PM fits Quinn's work schedule after banking hours and lunch break.",
+    "standard": false,
+    "opening": "Hi Quinn, I'm calling about your service request with Torkit QuenchIt.",
+    "next_steps": [
+     {
+      "step": "Call Quinn at the planned time and confirm identity.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Ask when the steering problem started and if the car feels unsafe to drive.",
+      "owner": "Rep"
+     },
+     {
+      "step": "If the car is unsafe, advise Quinn not to drive and arrange a pickup.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Offer open repair times that fit Quinn's schedule, book the appointment, send confirmation and reminder, and monitor the deadline.",
+      "owner": "AI"
+     },
+     {
+      "step": "Prepare likely parts or assign a mechanic for the steering issue.",
+      "owner": "Shop"
+     }
+    ],
+    "handoff": "Quinn reported the steering wheel shakes badly and is hard to turn. Contact is Quinn, who works weekdays 8:30 AM to 5:30 PM at a bank and leaves the car in the customer lot. The repair time is not booked yet and must be arranged after contact.",
+    "blocked": [
+     "the answer was incomplete"
+    ],
+    "avoid": "Do not discuss prices, discounts, or make repair promises before confirming details with Quinn."
+   }
+  ],
+  [
+   "C091",
+   "text",
+   "Quinn",
+   "check_engine",
+   {
+    "why_now": "Texting at 7:00 PM fits Quinn's preference for communication after that time.",
+    "standard": false,
+    "opening": "Hi Quinn, this is about your recent service request with Torkit QuenchIt.",
+    "next_steps": [
+     {
+      "step": "Reach out to Quinn by text at 7:00 PM to confirm identity and ask when the issue started.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Ask if the car feels safe to drive and remind Quinn not to drive it if there are safety concerns.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Offer open times for an appointment at the shop that fit Quinn's schedule.",
+      "owner": "AI"
+     },
+     {
+      "step": "Book the appointment once Quinn confirms and send confirmation and reminder texts.",
+      "owner": "AI"
+     },
+     {
+      "step": "Prepare likely parts or assign a mechanic ready for the possible issue.",
+      "owner": "Shop"
+     }
+    ],
+    "handoff": "Quinn reported an orange engine symbol lit up but the car runs fine. Quinn prefers text contact only after 7:00 PM. No repair is booked yet; contact and appointment scheduling are still open.",
+    "blocked": [],
+    "avoid": "Do not call Quinn or contact before 7:00 PM, and do not suggest repairs at the parking garage."
+   }
+  ],
+  [
+   "C079",
+   "call",
+   "Rosa",
+   "will_not_start",
+   {
+    "why_now": "This time suits Rosa because Rosa has answered calls between 12 and 1 before.",
+    "standard": false,
+    "opening": "Hi Rosa, this is about your service request with Torkit QuenchIt.",
+    "next_steps": [
+     {
+      "step": "Call Rosa at 12:20 PM to confirm identity and ask when the problem started.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Ask if the car is safe to drive; if not, advise Rosa not to drive it and arrange a pickup.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Offer available repair times that fit Rosa's daytime schedule and book the appointment.",
+      "owner": "AI"
+     },
+     {
+      "step": "Send booking confirmation and a reminder to Rosa.",
+      "owner": "AI"
+     },
+     {
+      "step": "Prepare likely parts or a mechanic for the repair at the shop.",
+      "owner": "Shop"
+     }
+    ],
+    "handoff": "Rosa reported that the car won't start and no lights come on when turning the key. The contact is Rosa, who is available between 12 and 1 PM. The repair is not yet booked and the next step is to call Rosa at 12:20 PM to confirm details and arrange the repair.",
+    "blocked": [
+     "the answer was incomplete"
+    ],
+    "avoid": "Do not discuss repair prices, give a diagnosis, or promise when the repair will be finished before the appointment is booked."
+   }
+  ],
+  [
+   "C095",
+   "call",
+   "Ben",
+   "oil_change",
+   {
+    "why_now": "This time works because it is after the toddler's nap, so it is a good moment to talk without interruptions.",
+    "standard": false,
+    "opening": "Hi Ben, I\u2019m calling about your recent service request with Torkit QuenchIt.",
+    "next_steps": [
+     {
+      "step": "Reach Ben and confirm identity.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Ask when Ben noticed the issue and if the car is safe to drive.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Offer open times that fit Ben\u2019s schedule and book the appointment.",
+      "owner": "AI"
+     },
+     {
+      "step": "Send booking confirmation and a reminder to Ben.",
+      "owner": "AI"
+     },
+     {
+      "step": "Prepare the mobile mechanic and likely parts for the oil change at Ben's home.",
+      "owner": "Shop"
+     }
+    ],
+    "handoff": "Ben reported an overdue oil change. Contact is Ben, who prefers calls after 3 PM. Repair is not booked yet; next step is to confirm details and schedule the mobile mechanic visit.",
+    "blocked": [],
+    "avoid": "Do not call Ben during the toddler\u2019s nap time between 1 PM and 3 PM."
+   }
+  ],
+  [
+   "C083",
+   "text",
+   "Iris",
+   "steering",
+   {
+    "why_now": "Tuesday at 9:30 AM is the planned time to reach Iris by text as agreed.",
+    "standard": false,
+    "opening": "Hi Iris, this is about your service request with Torkit QuenchIt.",
+    "next_steps": [
+     {
+      "step": "Contact Iris by text to confirm identity and discuss the issue.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Ask when the problem with the steering started and if the car feels unsafe to drive.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Advise Iris not to drive the car if it seems unsafe and offer to arrange a pickup.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Provide available repair times that fit Iris's schedule and book the appointment.",
+      "owner": "AI"
+     },
+     {
+      "step": "Send booking confirmation and reminder to Iris, and monitor the repair deadline.",
+      "owner": "AI"
+     },
+     {
+      "step": "Prepare likely parts and assign a mechanic for the steering issue.",
+      "owner": "Shop"
+     }
+    ],
+    "handoff": "Iris reported that the steering wheel shakes badly and is hard to turn. Contact with Iris is planned for Tuesday 9:30 AM by text. Repair time is not yet booked and further details need to be confirmed.",
+    "blocked": [],
+    "avoid": "Do not discuss repair timing or pricing before confirming the customer's identity and details."
+   }
+  ],
+  [
+   "C099",
+   "call",
+   "Farid",
+   "wipers",
+   {
+    "why_now": "Monday at 9:00 AM works because Farid has classes starting at 10:00 AM and is free before then.",
+    "standard": false,
+    "opening": "Hi Farid, I'm calling about your service request with Torkit QuenchIt.",
+    "next_steps": [
+     {
+      "step": "Reach out to Farid and confirm identity.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Ask when the issue with the windshield started and if it affects driving safety.",
+      "owner": "Rep"
+     },
+     {
+      "step": "Offer open repair times that fit Farid's schedule and book the appointment.",
+      "owner": "AI"
+     },
+     {
+      "step": "Send booking confirmation and a reminder before the appointment.",
+      "owner": "AI"
+     },
+     {
+      "step": "Prepare likely parts or assign a mechanic for the windshield wiper issue.",
+      "owner": "Shop"
+     }
+    ],
+    "handoff": "Farid reported that the windshield wipers are not clearing rain properly. Contact is a college student with limited availability before 10:00 AM on Monday and Wednesday. Repair is not yet booked and requires confirmation and scheduling.",
+    "blocked": [],
+    "avoid": "Do not schedule repair times during Farid's class hours or assume the car is safe to drive without confirmation."
+   }
+  ]
+ ]
+}

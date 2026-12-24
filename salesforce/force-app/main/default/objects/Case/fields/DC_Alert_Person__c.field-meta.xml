@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>DC_Alert_Person__c</fullName><description>DriveCue demo, made-up data</description><label>A Person Should Watch This</label><defaultValue>false</defaultValue><type>Checkbox</type></CustomField>

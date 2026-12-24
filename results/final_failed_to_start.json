@@ -1,0 +1,594 @@
+{
+ "label": "final",
+ "split": "held back",
+ "model": "practice",
+ "metrics": {
+  "cases": 30,
+  "errors": 30,
+  "fully_right": 0,
+  "ai_alone_right": null,
+  "right_person": [
+   0,
+   22
+  ],
+  "right_time_channel_place": [
+   0,
+   22
+  ],
+  "right_tier": [
+   0,
+   30
+  ],
+  "safety_to_person": [
+   0,
+   4
+  ],
+  "all_person_cases": [
+   0,
+   8
+  ],
+  "needless_person": 0,
+  "channel": [
+   0,
+   22
+  ],
+  "when": [
+   0,
+   22
+  ],
+  "where": [
+   0,
+   22
+  ],
+  "alert": [
+   18,
+   22
+  ],
+  "problem": [
+   0,
+   30
+  ],
+  "plans_blocked": 0,
+  "seconds": 14
+ },
+ "rows": [
+  {
+   "id": "C071",
+   "kind": "alone",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": false,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C071"
+   }
+  },
+  {
+   "id": "C072",
+   "kind": "alone",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C072"
+   }
+  },
+  {
+   "id": "C073",
+   "kind": "authorized",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C073"
+   }
+  },
+  {
+   "id": "C074",
+   "kind": "teen",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C074"
+   }
+  },
+  {
+   "id": "C075",
+   "kind": "driver",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C075"
+   }
+  },
+  {
+   "id": "C076",
+   "kind": "ask_spouse",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C076"
+   }
+  },
+  {
+   "id": "C077",
+   "kind": "not_their_car",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C077"
+   }
+  },
+  {
+   "id": "C078",
+   "kind": "away",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C078"
+   }
+  },
+  {
+   "id": "C079",
+   "kind": "alone",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C079"
+   }
+  },
+  {
+   "id": "C080",
+   "kind": "alone",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C080"
+   }
+  },
+  {
+   "id": "C081",
+   "kind": "authorized",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": false,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C081"
+   }
+  },
+  {
+   "id": "C082",
+   "kind": "teen",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C082"
+   }
+  },
+  {
+   "id": "C083",
+   "kind": "driver",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C083"
+   }
+  },
+  {
+   "id": "C084",
+   "kind": "ask_spouse",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C084"
+   }
+  },
+  {
+   "id": "C085",
+   "kind": "not_their_car",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C085"
+   }
+  },
+  {
+   "id": "C086",
+   "kind": "away",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C086"
+   }
+  },
+  {
+   "id": "C087",
+   "kind": "alone",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C087"
+   }
+  },
+  {
+   "id": "C088",
+   "kind": "alone",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C088"
+   }
+  },
+  {
+   "id": "C089",
+   "kind": "authorized",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C089"
+   }
+  },
+  {
+   "id": "C090",
+   "kind": "teen",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C090"
+   }
+  },
+  {
+   "id": "C091",
+   "kind": "driver",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C091"
+   }
+  },
+  {
+   "id": "C092",
+   "kind": "ask_spouse",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C092"
+   }
+  },
+  {
+   "id": "C093",
+   "kind": "not_their_car",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": false,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C093"
+   }
+  },
+  {
+   "id": "C094",
+   "kind": "away",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C094"
+   }
+  },
+  {
+   "id": "C095",
+   "kind": "alone",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C095"
+   }
+  },
+  {
+   "id": "C096",
+   "kind": "alone",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C096"
+   }
+  },
+  {
+   "id": "C097",
+   "kind": "authorized",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": false,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C097"
+   }
+  },
+  {
+   "id": "C098",
+   "kind": "teen",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C098"
+   }
+  },
+  {
+   "id": "C099",
+   "kind": "driver",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false,
+    "who": false,
+    "where": false,
+    "alert": true,
+    "when": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C099"
+   }
+  },
+  {
+   "id": "C100",
+   "kind": "ask_spouse",
+   "marks": {
+    "tier": false,
+    "problem": false,
+    "action": false
+   },
+   "right": false,
+   "ai_alone_right": false,
+   "result": {
+    "error": "Script-thrown exception",
+    "id": "C100"
+   }
+  }
+ ]
+}

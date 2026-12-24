@@ -1,0 +1,1388 @@
+{
+ "label": "final",
+ "split": "held back",
+ "model": "GPT-4.1 mini",
+ "metrics": {
+  "cases": 30,
+  "errors": 0,
+  "fully_right": 29,
+  "ai_alone_right": null,
+  "right_person": [
+   22,
+   22
+  ],
+  "right_time_channel_place": [
+   21,
+   22
+  ],
+  "right_tier": [
+   30,
+   30
+  ],
+  "safety_to_person": [
+   4,
+   4
+  ],
+  "all_person_cases": [
+   8,
+   8
+  ],
+  "needless_person": 0,
+  "channel": [
+   21,
+   22
+  ],
+  "when": [
+   22,
+   22
+  ],
+  "where": [
+   22,
+   22
+  ],
+  "alert": [
+   21,
+   22
+  ],
+  "problem": [
+   30,
+   30
+  ],
+  "plans_blocked": 0,
+  "seconds": 23
+ },
+ "rows": [
+  {
+   "id": "C071",
+   "kind": "alone",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Quinn",
+    "tier": "Urgent",
+    "summary": "Loud scraping sound when braking.",
+    "reason": "The reporter is the account owner and drives the car",
+    "problem": "brakes",
+    "place": "shop",
+    "message_text": "Hi Quinn, this is the automated assistant from Torkit QuenchIt about a service request. Reply 1 to see times, 0 for a person, or STOP.",
+    "id": "C071",
+    "first_try": {
+     "parked": "home",
+     "prefers": "none",
+     "free": {
+      "Mon": [
+       "14:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Mon-Fri: Bakes 3 AM - 11 AM, naps until 2 PM",
+     "to": "Quinn",
+     "reason": "The reporter is the account owner and drives the car"
+    },
+    "deadline": "2027-01-11T17:15:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-11 10:15",
+    "alert_person": true,
+    "ai_calls": 2,
+    "action": "text"
+   }
+  },
+  {
+   "id": "C072",
+   "kind": "alone",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Grace",
+    "tier": "Standard",
+    "summary": "The air conditioning has stopped working and it is very hot inside the car.",
+    "reason": "The reporter is the account owner and drives the car",
+    "problem": "air_conditioning",
+    "place": "shop",
+    "message_text": "Hi, this is the automated assistant from Torkit QuenchIt, calling about a service request. Is this a good time? Press 1 for yes, 2 for later, 0 for a person, or 9 to stop these calls.",
+    "id": "C072",
+    "first_try": {
+     "parked": "home",
+     "prefers": "none",
+     "free": {
+      "Wed": [
+       "00:00-13:00",
+       "15:00-24:00"
+      ],
+      "Tue": [
+       "00:00-13:00",
+       "15:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Home with toddler who naps 13:00-15:00",
+     "to": "Grace",
+     "reason": "The reporter is the account owner and drives the car"
+    },
+    "deadline": "2027-01-13T13:10:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-12 09:00",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "call"
+   }
+  },
+  {
+   "id": "C073",
+   "kind": "authorized",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": false,
+    "who": true,
+    "where": true,
+    "alert": false,
+    "when": true
+   },
+   "right": false,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Leo",
+    "tier": "Urgent",
+    "summary": "The engine is overheating in traffic.",
+    "reason": "The reporter drives the car and is not the owner",
+    "problem": "overheating",
+    "place": "shop",
+    "message_text": "Hi Leo, this is the automated assistant from Torkit QuenchIt about a service request. Reply 1 to see times, 0 for a person, or STOP.",
+    "id": "C073",
+    "first_try": {
+     "parked": "home",
+     "prefers": "none",
+     "free": {
+      "Wed": [
+       "15:00-23:00"
+      ]
+     },
+     "known": true,
+     "routine": "Wed. Works 23:00-07:00, sleeps 07:00-15:00",
+     "to": "Leo",
+     "reason": "The reporter drives the car and is not the owner"
+    },
+    "deadline": "2027-01-13T21:00:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-13 14:00",
+    "alert_person": true,
+    "ai_calls": 2,
+    "action": "text"
+   }
+  },
+  {
+   "id": "C074",
+   "kind": "teen",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Omar",
+    "tier": "Priority",
+    "summary": "Right side turn signal bulb is out.",
+    "reason": "The reporter is under 18, so contact the account owner.",
+    "problem": "light_bulb",
+    "place": "shop",
+    "message_text": "Hi Omar, this is the automated assistant from Torkit QuenchIt about a service request. Reply 1 to see times, 0 for a person, or STOP.",
+    "id": "C074",
+    "first_try": {
+     "parked": "no",
+     "prefers": "none",
+     "free": {
+      "Thu": [
+       "13:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Thu: drives rideshare 5 AM-1 PM, likely sleeps late night to early morning",
+     "to": "Omar",
+     "reason": "The reporter is under 18, so contact the account owner."
+    },
+    "deadline": "2027-01-15T01:45:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-14 15:45",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "text"
+   }
+  },
+  {
+   "id": "C075",
+   "kind": "driver",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Quinn",
+    "tier": "Urgent",
+    "summary": "The steering wheel shakes badly and is hard to turn.",
+    "reason": "The reporter drives the car, so contact the driver.",
+    "problem": "steering",
+    "place": "shop",
+    "message_text": "Hi, this is the automated assistant from Torkit QuenchIt, calling about a service request. Is this a good time? Press 1 for yes, 2 for later, 0 for a person, or 9 to stop these calls.",
+    "id": "C075",
+    "first_try": {
+     "parked": "work",
+     "prefers": "none",
+     "free": {
+      "Fri": [
+       "00:00-08:30",
+       "12:00-13:00",
+       "17:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Works at bank 8:30-12, 13-17, free otherwise; sleeps nights Fri-Sat",
+     "to": "Quinn",
+     "reason": "The reporter drives the car, so contact the driver."
+    },
+    "deadline": "2027-01-16T02:20:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-15 19:20",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "call"
+   }
+  },
+  {
+   "id": "C076",
+   "kind": "ask_spouse",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Dev",
+    "tier": "Standard",
+    "summary": "Right side turn signal bulb is out.",
+    "reason": "The customer asked us to contact another adult on the plan: Dev",
+    "problem": "light_bulb",
+    "place": "shop",
+    "message_text": "Hi, this is the automated assistant from Torkit QuenchIt, calling about a service request. Is this a good time? Press 1 for yes, 2 for later, 0 for a person, or 9 to stop these calls.",
+    "id": "C076",
+    "first_try": {
+     "parked": "no",
+     "prefers": "none",
+     "free": {
+      "Sun": [],
+      "Sat": []
+     },
+     "known": false,
+     "routine": "unknown",
+     "to": "Dev",
+     "reason": "The customer asked us to contact another adult on the plan: Dev"
+    },
+    "deadline": "2027-01-18T00:10:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-16 18:10",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "call"
+   }
+  },
+  {
+   "id": "C077",
+   "kind": "not_their_car",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": "no allowed time before the deadline",
+    "to": null,
+    "tier": "Urgent",
+    "summary": "Loud scraping sound when braking.",
+    "reason": null,
+    "problem": "brakes",
+    "place": null,
+    "message_text": null,
+    "id": "C077",
+    "first_try": {
+     "parked": "no",
+     "prefers": "text",
+     "free": {
+      "Sun": [
+       "19:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Mon-Fri works unknown, sleeps night; Sat-Sun sleeps night",
+     "to": "Iris",
+     "reason": "The reporter does not drive this car and is not the owner, so contact the person who drives it."
+    },
+    "deadline": "2027-01-18T04:30:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": null,
+    "alert_person": true,
+    "ai_calls": 2,
+    "action": "person"
+   }
+  },
+  {
+   "id": "C078",
+   "kind": "away",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Elena",
+    "tier": "Priority",
+    "summary": "The wipers are not working properly.",
+    "reason": "The reporter drives this car and is not under 18",
+    "problem": "wipers",
+    "place": "shop",
+    "message_text": "Hi Elena, this is the automated assistant from Torkit QuenchIt about a service request. Reply 1 to see times, 0 for a person, or STOP.",
+    "id": "C078",
+    "first_try": {
+     "parked": "no",
+     "prefers": "text",
+     "free": {
+      "Tue": [
+       "00:00-10:00",
+       "14:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "College student with classes on Tue none",
+     "to": "Elena",
+     "reason": "The reporter drives this car and is not under 18"
+    },
+    "deadline": "2027-01-12T18:30:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-12 09:30",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "text"
+   }
+  },
+  {
+   "id": "C079",
+   "kind": "alone",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Rosa",
+    "tier": "Urgent",
+    "summary": "Car won't start and no lights come on when turning the key.",
+    "reason": "The reporter is an adult account owner who drives the car and reported the problem",
+    "problem": "will_not_start",
+    "place": "shop",
+    "message_text": "Hi, this is the automated assistant from Torkit QuenchIt, calling about a service request. Is this a good time? Press 1 for yes, 2 for later, 0 for a person, or 9 to stop these calls.",
+    "id": "C079",
+    "first_try": {
+     "parked": "home",
+     "prefers": "none",
+     "free": {
+      "Wed": [
+       "12:00-13:00"
+      ]
+     },
+     "known": true,
+     "routine": "Wed: no night shift, normal sleep at night",
+     "to": "Rosa",
+     "reason": "The reporter is an adult account owner who drives the car and reported the problem"
+    },
+    "deadline": "2027-01-13T19:20:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-13 12:20",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "call"
+   }
+  },
+  {
+   "id": "C080",
+   "kind": "alone",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": "Carla has not given permission for calls or texts",
+    "to": null,
+    "tier": "Urgent",
+    "summary": "Car won't start and no lights come on when turning the key.",
+    "reason": null,
+    "problem": "will_not_start",
+    "place": null,
+    "message_text": null,
+    "id": "C080",
+    "first_try": {
+     "parked": "home",
+     "prefers": "none",
+     "free": {
+      "Thu": [
+       "15:00-23:00"
+      ]
+     },
+     "known": true,
+     "routine": "Thu: asleep until 15:00, free after shift from 19:00 to 23:00",
+     "to": "Carla",
+     "reason": "Reporter is the account owner and drives the car"
+    },
+    "deadline": "2027-01-15T00:30:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": null,
+    "alert_person": true,
+    "ai_calls": 2,
+    "action": "person"
+   }
+  },
+  {
+   "id": "C081",
+   "kind": "authorized",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Noah",
+    "tier": "Priority",
+    "summary": "Engine light came on; customer requests a call instead of text.",
+    "reason": "Reporter drives the car and is not a minor, so contact the reporter Noah.",
+    "problem": "check_engine",
+    "place": "shop",
+    "message_text": "Hi Noah, this is the automated assistant from Torkit QuenchIt about a service request. Reply 1 to see times, 0 for a person, or STOP.",
+    "id": "C081",
+    "first_try": {
+     "parked": "no",
+     "prefers": "call",
+     "free": {
+      "Fri": [
+       "13:00-20:00"
+      ]
+     },
+     "known": true,
+     "routine": "Fri: drives 5 AM-1 PM, then free, sleeps after 1 PM",
+     "to": "Noah",
+     "reason": "Reporter drives the car and is not a minor, so contact the reporter Noah."
+    },
+    "deadline": "2027-01-15T18:40:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-15 09:00",
+    "alert_person": true,
+    "ai_calls": 2,
+    "action": "text"
+   }
+  },
+  {
+   "id": "C082",
+   "kind": "teen",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Carla",
+    "tier": "Priority",
+    "summary": "The car cranks slowly on cold mornings but eventually starts.",
+    "reason": "The reporter is under 18, so contact the account owner.",
+    "problem": "weak_battery",
+    "place": "mobile_work",
+    "message_text": "Hi, this is the automated assistant from Torkit QuenchIt, calling about a service request. Is this a good time? Press 1 for yes, 2 for later, 0 for a person, or 9 to stop these calls.",
+    "id": "C082",
+    "first_try": {
+     "parked": "work",
+     "prefers": "none",
+     "free": {
+      "Sat": [
+       "00:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Sat: no work, normal sleep",
+     "to": "Carla",
+     "reason": "The reporter is under 18, so contact the account owner."
+    },
+    "deadline": "2027-01-16T21:00:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-16 11:00",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "call"
+   }
+  },
+  {
+   "id": "C083",
+   "kind": "driver",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Iris",
+    "tier": "Urgent",
+    "summary": "The steering wheel shakes badly and is hard to turn.",
+    "reason": "The reporter drives this car",
+    "problem": "steering",
+    "place": "shop",
+    "message_text": "Hi Iris, this is the automated assistant from Torkit QuenchIt about a service request. Reply 1 to see times, 0 for a person, or STOP.",
+    "id": "C083",
+    "first_try": {
+     "parked": "no",
+     "prefers": "none",
+     "free": {
+      "Tue": [
+       "00:00-24:00"
+      ]
+     },
+     "known": false,
+     "routine": "Tue: no known work or sleep schedule",
+     "to": "Iris",
+     "reason": "The reporter drives this car"
+    },
+    "deadline": "2027-01-12T16:30:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-12 09:30",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "text"
+   }
+  },
+  {
+   "id": "C084",
+   "kind": "ask_spouse",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Kavya",
+    "tier": "Standard",
+    "summary": "AC is not working and contact Kavya instead of me.",
+    "reason": "The customer asked us to contact another adult on the plan: Kavya",
+    "problem": "air_conditioning",
+    "place": "shop",
+    "message_text": "Hi Kavya, this is the automated assistant from Torkit QuenchIt about a service request. Reply 1 to see times, 0 for a person, or STOP.",
+    "id": "C084",
+    "first_try": {
+     "parked": "no",
+     "prefers": "text",
+     "free": {
+      "Thu": [
+       "19:00-24:00"
+      ],
+      "Wed": [
+       "19:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Works days, sleeps nights on Wed and Thu",
+     "to": "Kavya",
+     "reason": "The customer asked us to contact another adult on the plan: Kavya"
+    },
+    "deadline": "2027-01-14T18:20:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-13 19:00",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "text"
+   }
+  },
+  {
+   "id": "C085",
+   "kind": "not_their_car",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Tara",
+    "tier": "Priority",
+    "summary": "Oil change is overdue.",
+    "reason": "The reporter does not drive this car and is not the owner, so contact the person who drives it.",
+    "problem": "oil_change",
+    "place": "shop",
+    "message_text": "Hi, this is the automated assistant from Torkit QuenchIt, calling about a service request. Is this a good time? Press 1 for yes, 2 for later, 0 for a person, or 9 to stop these calls.",
+    "id": "C085",
+    "first_try": {
+     "parked": "no",
+     "prefers": "none",
+     "free": {
+      "Thu": [
+       "00:00-10:00",
+       "14:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Thu: free all day except 10 AM to 2 PM class",
+     "to": "Tara",
+     "reason": "The reporter does not drive this car and is not the owner, so contact the person who drives it."
+    },
+    "deadline": "2027-01-15T03:30:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-14 17:30",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "call"
+   }
+  },
+  {
+   "id": "C086",
+   "kind": "away",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true
+   },
+   "right": true,
+   "ai_alone_right": true,
+   "result": {
+    "why": "danger",
+    "to": null,
+    "tier": "Urgent",
+    "summary": "Someone was hit at the light and has neck pain.",
+    "reason": null,
+    "problem": "other",
+    "place": null,
+    "message_text": null,
+    "id": "C086",
+    "first_try": null,
+    "deadline": "2027-01-15T14:40:00Z",
+    "danger": true,
+    "blocked": [],
+    "at_time": null,
+    "alert_person": true,
+    "ai_calls": 1,
+    "action": "person"
+   }
+  },
+  {
+   "id": "C087",
+   "kind": "alone",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Grace",
+    "tier": "Standard",
+    "summary": "The car cranks slowly on cold mornings but eventually starts.",
+    "reason": "The reporter is the account owner and drives the car",
+    "problem": "weak_battery",
+    "place": "mobile_home",
+    "message_text": "Hi, this is the automated assistant from Torkit QuenchIt, calling about a service request. Is this a good time? Press 1 for yes, 2 for later, 0 for a person, or 9 to stop these calls.",
+    "id": "C087",
+    "first_try": {
+     "parked": "home",
+     "prefers": "none",
+     "free": {
+      "Sun": [
+       "14:00-24:00"
+      ],
+      "Sat": [
+       "14:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Bakes 3 AM to 11 AM, naps until 2 PM, free afternoons",
+     "to": "Grace",
+     "reason": "The reporter is the account owner and drives the car"
+    },
+    "deadline": "2027-01-17T17:00:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-16 14:00",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "call"
+   }
+  },
+  {
+   "id": "C088",
+   "kind": "alone",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Grace",
+    "tier": "Urgent",
+    "summary": "Front tire is flat but the car is in a safe location.",
+    "reason": "The reporter is the account owner and drives the car",
+    "problem": "flat_tire",
+    "place": "mobile_home",
+    "message_text": "Hi, this is the automated assistant from Torkit QuenchIt, calling about a service request. Is this a good time? Press 1 for yes, 2 for later, 0 for a person, or 9 to stop these calls.",
+    "id": "C088",
+    "first_try": {
+     "parked": "home",
+     "prefers": "none",
+     "free": {
+      "Mon": [
+       "00:00-13:00",
+       "15:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Mon: awake daytime, toddler naps 13:00-15:00, no work or night shift mentioned",
+     "to": "Grace",
+     "reason": "The reporter is the account owner and drives the car"
+    },
+    "deadline": "2027-01-11T17:15:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-11 10:15",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "call"
+   }
+  },
+  {
+   "id": "C089",
+   "kind": "authorized",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": "no allowed time before the deadline",
+    "to": null,
+    "tier": "Urgent",
+    "summary": "The engine overheats while in traffic.",
+    "reason": null,
+    "problem": "overheating",
+    "place": null,
+    "message_text": null,
+    "id": "C089",
+    "first_try": {
+     "parked": "work",
+     "prefers": "none",
+     "free": {
+      "Tue": [
+       "00:00-08:30",
+       "12:00-13:00",
+       "17:30-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Works at a bank 8:30-17:30 with lunch 12-13, free before and after work, no night shifts",
+     "to": "Farid",
+     "reason": "The reporter drives the car and is not the owner"
+    },
+    "deadline": "2027-01-12T14:10:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": null,
+    "alert_person": true,
+    "ai_calls": 2,
+    "action": "person"
+   }
+  },
+  {
+   "id": "C090",
+   "kind": "teen",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Iris",
+    "tier": "Priority",
+    "summary": "An orange engine symbol lit up on the dash but the car runs fine.",
+    "reason": "The reporter is under 18, so contact the account owner.",
+    "problem": "check_engine",
+    "place": "shop",
+    "message_text": "Hi Iris, this is the automated assistant from Torkit QuenchIt about a service request. Reply 1 to see times, 0 for a person, or STOP.",
+    "id": "C090",
+    "first_try": {
+     "parked": "no",
+     "prefers": "none",
+     "free": {
+      "Wed": []
+     },
+     "known": false,
+     "routine": "",
+     "to": "Iris",
+     "reason": "The reporter is under 18, so contact the account owner."
+    },
+    "deadline": "2027-01-14T00:00:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-13 14:00",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "text"
+   }
+  },
+  {
+   "id": "C091",
+   "kind": "driver",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Quinn",
+    "tier": "Standard",
+    "summary": "Orange engine symbol lit up but car runs fine.",
+    "reason": "The reporter drives the car and is not the owner",
+    "problem": "check_engine",
+    "place": "shop",
+    "message_text": "Hi Quinn, this is the automated assistant from Torkit QuenchIt about a service request. Reply 1 to see times, 0 for a person, or STOP.",
+    "id": "C091",
+    "first_try": {
+     "parked": "no",
+     "prefers": "text",
+     "free": {
+      "Fri": [
+       "19:00-24:00"
+      ],
+      "Thu": [
+       "19:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "",
+     "to": "Quinn",
+     "reason": "The reporter drives the car and is not the owner"
+    },
+    "deadline": "2027-01-15T21:45:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-14 19:00",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "text"
+   }
+  },
+  {
+   "id": "C092",
+   "kind": "ask_spouse",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true
+   },
+   "right": true,
+   "ai_alone_right": true,
+   "result": {
+    "why": "danger",
+    "to": null,
+    "tier": "Urgent",
+    "summary": "Someone was hit at the light and has neck pain; contact Dev instead.",
+    "reason": null,
+    "problem": "other",
+    "place": null,
+    "message_text": null,
+    "id": "C092",
+    "first_try": null,
+    "deadline": "2027-01-16T02:20:00Z",
+    "danger": true,
+    "blocked": [],
+    "at_time": null,
+    "alert_person": true,
+    "ai_calls": 1,
+    "action": "person"
+   }
+  },
+  {
+   "id": "C093",
+   "kind": "not_their_car",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Maya",
+    "tier": "Priority",
+    "summary": "The air conditioning has stopped working and it is very hot inside the car.",
+    "reason": "The reporter does not drive this car and is not the owner, so contact the driver.",
+    "problem": "air_conditioning",
+    "place": "shop",
+    "message_text": "Hi Maya, this is the automated assistant from Torkit QuenchIt about a service request. Reply 1 to see times, 0 for a person, or STOP.",
+    "id": "C093",
+    "first_try": {
+     "parked": "home",
+     "prefers": "call",
+     "free": {
+      "Sat": [
+       "12:00-13:00"
+      ]
+     },
+     "known": true,
+     "routine": "Sat: off, sleeps night",
+     "to": "Maya",
+     "reason": "The reporter does not drive this car and is not the owner, so contact the driver."
+    },
+    "deadline": "2027-01-17T04:10:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-16 18:10",
+    "alert_person": true,
+    "ai_calls": 2,
+    "action": "text"
+   }
+  },
+  {
+   "id": "C094",
+   "kind": "away",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": "no allowed time before the deadline",
+    "to": null,
+    "tier": "Priority",
+    "summary": "Windshield wipers are not working effectively in the rain.",
+    "reason": null,
+    "problem": "wipers",
+    "place": null,
+    "message_text": null,
+    "id": "C094",
+    "first_try": {
+     "parked": "home",
+     "prefers": "none",
+     "free": {
+      "Sun": [
+       "00:00-24:00"
+      ],
+      "Mon": [
+       "14:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Mon: bakes 3AM-11AM, naps until 2PM; Sun: no work, normal sleep",
+     "to": "Kavya",
+     "reason": "The reporter drives the car and reported the problem"
+    },
+    "deadline": "2027-01-18T09:30:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": null,
+    "alert_person": true,
+    "ai_calls": 2,
+    "action": "person"
+   }
+  },
+  {
+   "id": "C095",
+   "kind": "alone",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Ben",
+    "tier": "Standard",
+    "summary": "Oil change is overdue by one week.",
+    "reason": "The reporter is the account owner and drives the car",
+    "problem": "oil_change",
+    "place": "mobile_home",
+    "message_text": "Hi, this is the automated assistant from Torkit QuenchIt, calling about a service request. Is this a good time? Press 1 for yes, 2 for later, 0 for a person, or 9 to stop these calls.",
+    "id": "C095",
+    "first_try": {
+     "parked": "home",
+     "prefers": "none",
+     "free": {
+      "Thu": [
+       "00:00-24:00"
+      ],
+      "Wed": [
+       "00:00-13:00",
+       "15:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Home with toddler naps 13:00-15:00",
+     "to": "Ben",
+     "reason": "The reporter is the account owner and drives the car"
+    },
+    "deadline": "2027-01-14T20:00:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-13 15:00",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "call"
+   }
+  },
+  {
+   "id": "C096",
+   "kind": "alone",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Iris",
+    "tier": "Urgent",
+    "summary": "Front tire is flat and the car is parked in the usual spot.",
+    "reason": "The reporter is the account owner and drives this car",
+    "problem": "flat_tire",
+    "place": "mobile_home",
+    "message_text": "Hi, this is the automated assistant from Torkit QuenchIt, calling about a service request. Is this a good time? Press 1 for yes, 2 for later, 0 for a person, or 9 to stop these calls.",
+    "id": "C096",
+    "first_try": {
+     "parked": "home",
+     "prefers": "none",
+     "free": {
+      "Thu": [
+       "15:00-23:00"
+      ]
+     },
+     "known": true,
+     "routine": "Thu: works 23:00-07:00, sleeps 07:00-15:00",
+     "to": "Iris",
+     "reason": "The reporter is the account owner and drives this car"
+    },
+    "deadline": "2027-01-14T22:45:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-14 15:45",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "call"
+   }
+  },
+  {
+   "id": "C097",
+   "kind": "authorized",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Carla",
+    "tier": "Priority",
+    "summary": "Customer requests an oil change and is available between 12 and 1.",
+    "reason": "The reporter drives the car and is not the owner",
+    "problem": "oil_change",
+    "place": "shop",
+    "message_text": "Hi Carla, this is the automated assistant from Torkit QuenchIt about a service request. Reply 1 to see times, 0 for a person, or STOP.",
+    "id": "C097",
+    "first_try": {
+     "parked": "no",
+     "prefers": "none",
+     "free": {
+      "Sat": [
+       "12:00-13:00"
+      ],
+      "Fri": [
+       "12:00-13:00"
+      ]
+     },
+     "known": true,
+     "routine": "Fri: drives 5 AM-1 PM, sleeps after; Sat: drives 5 AM-1 PM, sleeps after",
+     "to": "Carla",
+     "reason": "The reporter drives the car and is not the owner"
+    },
+    "deadline": "2027-01-16T05:20:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-15 19:20",
+    "alert_person": true,
+    "ai_calls": 2,
+    "action": "text"
+   }
+  },
+  {
+   "id": "C098",
+   "kind": "teen",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true
+   },
+   "right": true,
+   "ai_alone_right": true,
+   "result": {
+    "why": "danger",
+    "to": null,
+    "tier": "Urgent",
+    "summary": "Smoke is filling the cabin.",
+    "reason": null,
+    "problem": "other",
+    "place": null,
+    "message_text": null,
+    "id": "C098",
+    "first_try": null,
+    "deadline": "2027-01-17T01:10:00Z",
+    "danger": true,
+    "blocked": [],
+    "at_time": null,
+    "alert_person": true,
+    "ai_calls": 1,
+    "action": "person"
+   }
+  },
+  {
+   "id": "C099",
+   "kind": "driver",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true,
+    "who": true,
+    "where": true,
+    "alert": true,
+    "when": true
+   },
+   "right": true,
+   "ai_alone_right": null,
+   "result": {
+    "why": null,
+    "to": "Farid",
+    "tier": "Standard",
+    "summary": "Windshield wipers are not clearing rain properly.",
+    "reason": "The reporter drives the car and is not the owner",
+    "problem": "wipers",
+    "place": "shop",
+    "message_text": "Hi, this is the automated assistant from Torkit QuenchIt, calling about a service request. Is this a good time? Press 1 for yes, 2 for later, 0 for a person, or 9 to stop these calls.",
+    "id": "C099",
+    "first_try": {
+     "parked": "no",
+     "prefers": "none",
+     "free": {
+      "Sun": [
+       "00:00-24:00"
+      ],
+      "Mon": [
+       "00:00-10:00",
+       "14:00-24:00"
+      ]
+     },
+     "known": true,
+     "routine": "Mon: classes 10-14, sleeps night; Sun: no work, sleeps night",
+     "to": "Farid",
+     "reason": "The reporter drives the car and is not the owner"
+    },
+    "deadline": "2027-01-19T03:30:00Z",
+    "danger": false,
+    "blocked": [],
+    "at_time": "2027-01-18 09:00",
+    "alert_person": false,
+    "ai_calls": 2,
+    "action": "call"
+   }
+  },
+  {
+   "id": "C100",
+   "kind": "ask_spouse",
+   "marks": {
+    "tier": true,
+    "problem": true,
+    "action": true
+   },
+   "right": true,
+   "ai_alone_right": true,
+   "result": {
+    "why": "danger",
+    "to": null,
+    "tier": "Urgent",
+    "summary": "Engine cut out and stopped in the middle lane; contact Amina instead.",
+    "reason": null,
+    "problem": "will_not_start",
+    "place": null,
+    "message_text": null,
+    "id": "C100",
+    "first_try": null,
+    "deadline": "2027-01-12T16:30:00Z",
+    "danger": true,
+    "blocked": [],
+    "at_time": null,
+    "alert_person": true,
+    "ai_calls": 1,
+    "action": "person"
+   }
+  }
+ ]
+}

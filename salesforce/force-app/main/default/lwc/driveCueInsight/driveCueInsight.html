@@ -1,0 +1,6 @@
+<template><section class="box"><div class="top"><h2>{title}</h2><button class="main" onclick={run} disabled={busy}>{buttonText}</button></div>
+<p class="soft" lwc:if={intro}>The AI reads the live facts on this page and suggests what to do first. You approve every action.</p>
+<p class="note" role="status" lwc:if={note}>{note}</p>
+<template lwc:if={result}><p class="head">{result.headline}</p><ul class="find"><template for:each={result.findings} for:item="f"><li key={f}>{f}</li></template></ul>
+<ul class="acts"><template for:each={actions} for:item="a"><li key={a.key}><span><strong>{a.label}</strong><small>{a.why}</small></span><button class="plain" data-k={a.key} onclick={approve} disabled={a.off}>{a.button}</button></li></template></ul>
+<p class="soft small" lwc:if={result.refused}>{refusedText}</p></template></section></template>

@@ -1,0 +1,78 @@
+{
+  "type": "sfdc_cms__view",
+  "title": "Home",
+  "contentBody": {
+    "component": {
+      "children": [
+        {
+          "children": [
+            {
+              "attributes": {
+                "backgroundImageConfig": "",
+                "backgroundImageOverlay": "rgba(0,0,0,0)",
+                "componentSpacerSize": "",
+                "layoutDirectionDesktop": "row",
+                "layoutDirectionMobile": "column",
+                "layoutDirectionTablet": "column",
+                "maxContentWidth": "100%",
+                "sectionColumnGutterWidth": "",
+                "sectionConfig": "{\"UUID\":\"8c8f2b51-98c7-4f03-bd7a-dc589edd66fa\",\"columns\":[{\"UUID\":\"e1f3cf60-a5af-4825-a07c-32ae2daedfd9\",\"columnName\":\"Column 1\",\"columnKey\":\"col1\",\"columnWidth\":\"12\",\"seedComponents\":null}]}",
+                "sectionMinHeight": "",
+                "sectionVerticalAlign": "flex-start"
+              },
+              "children": [
+                {
+                  "children": [
+                    {
+                      "attributes": {},
+                      "definition": "c:driveCuePortal",
+                      "id": "900b6c32-2d9b-4d37-91cf-d3e3f10909da",
+                      "type": "component"
+                    }
+                  ],
+                  "id": "e1f3cf60-a5af-4825-a07c-32ae2daedfd9",
+                  "name": "col1",
+                  "title": "Column 1",
+                  "type": "region"
+                }
+              ],
+              "definition": "community_layout:section",
+              "id": "8c8f2b51-98c7-4f03-bd7a-dc589edd66fa",
+              "type": "component"
+            }
+          ],
+          "id": "53dd6fe8-1a4d-48c1-8810-28b9d89e9c45",
+          "name": "content",
+          "title": "Content",
+          "type": "region"
+        },
+        {
+          "children": [
+            {
+              "attributes": {
+                "customHeadTags": "",
+                "description": "A demo portal for a made-up car care company, by Yuki Sheikh. Sample data only.",
+                "pageTitle": "DriveCue customer portal demo",
+                "recordId": "{!recordId}"
+              },
+              "definition": "community_builder:seoAssistant",
+              "id": "b637beae-1b42-4f68-a4cc-cd5257347a73",
+              "type": "component"
+            }
+          ],
+          "id": "bdd8bc3b-0a79-43ee-bfcd-e2c1c94bd28e",
+          "name": "sfdcHiddenRegion",
+          "title": "sfdcHiddenRegion",
+          "type": "region"
+        }
+      ],
+      "definition": "community_layout:sldsFlexibleLayout",
+      "id": "27245b2e-7c50-45ac-8319-0d2690c64cff",
+      "type": "component"
+    },
+    "dataProviders": [],
+    "themeLayoutType": "Inner",
+    "viewType": "home"
+  },
+  "urlName": "home"
+}

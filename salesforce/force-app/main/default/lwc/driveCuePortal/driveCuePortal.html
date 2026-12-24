@@ -1,0 +1,21 @@
+<template><div class="page"><div class="in">
+<p class="brand">Torkit QuenchIt</p>
+<p class="note" role="status" lwc:if={note}>{note}</p>
+<template lwc:if={d}>
+<p class="note" lwc:if={d.demo}><strong>This is a demo.</strong> {d.name} and Torkit QuenchIt are made up. You can look around, but nothing can be changed and nothing about you is saved.</p>
+<h1>Hi {d.name}, here's your car care</h1><p class="soft">{d.plan} plan. {d.promise}</p>
+<h2>Your requests</h2><p lwc:if={noVisits} class="soft">Nothing open right now.</p>
+<template for:each={visits} for:item="v"><article key={v.caseNumber}><div class="head"><h3>{v.says}</h3><span>{v.car}</span></div>
+  <p class="big" lwc:if={v.appointment}>{v.appointment}</p><p lwc:if={v.place}>{v.place}</p><p lwc:if={v.detail}>{v.detail}</p>
+  <p lwc:if={v.way} class="soft">{v.way}</p>
+  <div lwc:if={v.ask}><p>How would you like your car serviced?</p><template for:each={v.ways} for:item="w"><button key={w.value} class={w.css} data-n={v.caseNumber} data-w={w.value} onclick={pickWay} disabled={v.locked}>{w.label}</button></template></div>
+  <div lwc:if={v.live} class="road" style={v.at} aria-hidden="true"><i></i><svg viewBox="0 -64 164 72"><path d="M4-14C4-30 14-36 34-38L52-56C56-60 62-62 70-62L104-62C114-62 120-58 126-50L136-38C152-36 160-30 160-18L160-14C160-10 157-9 154-9L10-9C6-9 4-10 4-14Z" fill="#f0508f"></path><path d="M54-41L65-54L83-54L83-41ZM89-41L89-54L104-54C110-54 113-52 117-47L122-41Z" fill="#d8f3ff"></path><circle cx="38" cy="-9" r="14" fill="#15173f"></circle><circle cx="126" cy="-9" r="14" fill="#15173f"></circle><circle cx="38" cy="-9" r="7" fill="#cfd4f5"></circle><circle cx="126" cy="-9" r="7" fill="#cfd4f5"></circle></svg></div>
+  <ol lwc:if={v.live} class="line" aria-label="Service timeline"><template for:each={v.stages} for:item="s"><li key={s.code} class={s.css} aria-current={s.mark}><strong>{s.name}</strong> <span class="soft small" lwc:if={s.at}>{s.at}</span><span class="msg" lwc:if={s.message}>{s.message}</span></li></template></ol>
+  <ol lwc:else class="track" aria-label="Progress"><template for:each={v.steps} for:item="s"><li key={s.name} class={s.css} aria-current={s.now}>{s.name}</li></template></ol><p class="soft small">Request {v.caseNumber}, from {v.who}</p></article></template>
+<div class="two"><section><h2>Your cars</h2><template for:each={d.cars} for:item="c"><p key={c.id}><strong>{c.name}</strong><br><span class="soft">Main driver: {c.driver}</span><br><c-drive-cue-light lwc:if={c.light} why={c.light}></c-drive-cue-light></p></template>
+  <template lwc:if={canEdit}><lightning-combobox label="Which car needs help?" options={carList} value={car} onchange={setCar}></lightning-combobox><lightning-textarea label="What's wrong?" value={text} onchange={setText} max-length="1000"></lightning-textarea><button onclick={send} disabled={busy}>Ask for help</button><p class="soft small">If anyone is hurt or in danger, call 911.</p></template></section>
+<section><h2>How we reach you</h2>
+  <template lwc:if={canEdit}><lightning-input type="checkbox" label="Automated calls are okay" checked={calls} onchange={setCalls}></lightning-input><lightning-input type="checkbox" label="Texts are okay" checked={texts} onchange={setTexts}></lightning-input><lightning-input label="Best time to reach you" placeholder="After 6 PM on weekdays" value={best} onchange={setBest} max-length="120"></lightning-input><button onclick={save} disabled={busy}>Save</button></template>
+  <template lwc:else><p>Automated calls: <strong>{callsText}</strong></p><p>Texts: <strong>{textsText}</strong></p></template>
+  <p class="soft small">We only call between 9 AM and 8 PM your time. You can stop automated calls whenever you like.</p></section></div>
+</template></div></div></template>

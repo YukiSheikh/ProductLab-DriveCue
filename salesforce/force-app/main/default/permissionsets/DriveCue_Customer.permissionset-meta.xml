@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata"><classAccesses><apexClass>DC_Portal</apexClass><enabled>true</enabled></classAccesses><description>Lets a signed-in customer use the portal. No access to cases or notes outside what the portal shows.</description><label>DriveCue Customer</label></PermissionSet>
