@@ -10,7 +10,7 @@
 
 | Part | Status |
 |---|---|
-| Use cases, 22 ranked features and 42 user stories | Done: [BACKLOG.md](BACKLOG.md) |
+| Use cases, 22 ranked features, 42 user stories and a bug log | Done: [BACKLOG.md](BACKLOG.md) |
 | Product page with live WSJF ranking | Done: [docs/index.html](docs/index.html) |
 | AI agent on Salesforce Service Cloud | Built: cases, AI plan, brief, next steps and rep calendar, with 26 automated tests |
 | Torque, the assistant in the app | Built on Agentforce. It answers questions and prepares work for a person to approve |
@@ -48,7 +48,7 @@ The [product page](https://yukisheikh.github.io/ProductLab-DriveCue/#torque) sho
 
 **One answer in the recording is wrong.** Torque said a car had no open case when it had one. The app had given it the right facts, and it was right in all six repeat tries. Code refuses to open a second maintenance case for a car that already has one, so the slip could not have created a duplicate.
 
-Recording also exposed a bug in my code. For a repair that was already booked, Torque was still given the old steps and offered another time. I fixed that, added a test, and it was then right in five of five tries.
+Recording also exposed a bug in my code. For a repair that was already booked, Torque was still given the old steps and offered another time. I fixed that, added a test, and it was then right in five of five tries. It is written up as [BUG-1 in the backlog](BACKLOG.md#bugs).
 
 I tried Torque by hand on made-up cases. Its answers have not been scored.
 

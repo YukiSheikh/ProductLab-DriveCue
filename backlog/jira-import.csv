@@ -1,203 +1,224 @@
-Issue Id,Issue Type,Summary,Parent,Description,Story Points,WSJF,Labels,Labels,Sprint goal
-1,Epic,F14 Stop the calls,,"Press 9, and automated calls end",,16.0,MVP,Reach,
-2,Epic,F2 Safety hand-off,,People in danger reach a person at once,,15.33,MVP,Case-and-Safety,
-3,Epic,F4 Permission and calling hours,,"Nobody gets a call they did not agree to, or at a bad hour",,13.67,MVP,Reach,
-4,Epic,F3 Family roles,,"The right adult decides, and private details stay private",,8.2,MVP,Case-and-Safety,
-5,Epic,F17 Roles for reps and managers,,"Reps work their own cases, and managers balance the team",,7.67,MVP,Case-and-Safety,
-6,Epic,"F1 Case, tier and deadline",,Every request starts with a clear promise and a clock,,6.8,MVP,Case-and-Safety,
-7,Epic,"F10 Retry, then a person",,No case goes quiet after missed calls,,6.0,MVP,Reach,
-8,Epic,F20 Check engine light for overdue cars,,Overdue maintenance is caught before the car breaks down,,6.0,MVP,Case-and-Safety,
-9,Epic,F6 Open times and booking,,"Customers see real times, and no slot is sold twice",,5.75,MVP,Booking,
-10,Epic,F8 Text confirmation and changes,,"Fewer missed visits, and easy changes",,5.33,MVP,Booking,
-11,Epic,"F5 Who, when and how",,"AI suggests the best person, time and channel, with a reason",,5.12,MVP,Reach,
-12,Epic,F16 Calendar help for reps,,Each call lands at a time that suits the customer and the rep,,3.8,MVP,Reach,
-13,Epic,F7 Phone booking (IVR),,Book a repair by pressing 1 or 2,,3.62,MVP,Booking,
-14,Epic,F15 AI brief and next steps,,"Reps know what to say and do, without reading the whole case",,3.6,MVP,Reach,
-15,Epic,F18 Customer portal,,Customers see where things stand without calling,,3.6,MVP,Case-and-Safety,
-16,Epic,F19 Live service timeline,,Customers know where their car is without calling,,3.2,MVP,Case-and-Safety,
-17,Epic,"F9 Bring it in, pickup or mechanic visit",,"The customer picks how the car is serviced, and unsafe cars are never driven in",,2.8,MVP,Booking,
-18,Epic,F21 AI analysis on any page,,"Staff see what matters first, with actions they can approve",,2.8,MVP,Case-and-Safety,
-19,Epic,"F22 Case trends, this year and last",,Managers see what is growing and what to change,,2.2,MVP,Case-and-Safety,
-20,Epic,F12 Home dashboards for reps and managers,,Staff see which promises are about to be missed,,2.0,MVP,Case-and-Safety,
-21,Epic,F13 Cost approval,,The account owner approves extra costs,,1.8,Later,Case-and-Safety,
-22,Epic,F11 Learn the best time,,Each answered call makes the next one better timed,,0.54,Later,Reach,
+Issue Id,Issue Type,Summary,Parent,Description,Story Points,WSJF,Labels,Labels,Sprint goal,Priority
+1,Epic,F14 Stop the calls,,"Press 9, and automated calls end",,16.0,MVP,Reach,,
+2,Epic,F2 Safety hand-off,,People in danger reach a person at once,,15.33,MVP,Case-and-Safety,,
+3,Epic,F4 Permission and calling hours,,"Nobody gets a call they did not agree to, or at a bad hour",,13.67,MVP,Reach,,
+4,Epic,F3 Family roles,,"The right adult decides, and private details stay private",,8.2,MVP,Case-and-Safety,,
+5,Epic,F17 Roles for reps and managers,,"Reps work their own cases, and managers balance the team",,7.67,MVP,Case-and-Safety,,
+6,Epic,"F1 Case, tier and deadline",,Every request starts with a clear promise and a clock,,6.8,MVP,Case-and-Safety,,
+7,Epic,"F10 Retry, then a person",,No case goes quiet after missed calls,,6.0,MVP,Reach,,
+8,Epic,F20 Check engine light for overdue cars,,Overdue maintenance is caught before the car breaks down,,6.0,MVP,Case-and-Safety,,
+9,Epic,F6 Open times and booking,,"Customers see real times, and no slot is sold twice",,5.75,MVP,Booking,,
+10,Epic,F8 Text confirmation and changes,,"Fewer missed visits, and easy changes",,5.33,MVP,Booking,,
+11,Epic,"F5 Who, when and how",,"AI suggests the best person, time and channel, with a reason",,5.12,MVP,Reach,,
+12,Epic,F16 Calendar help for reps,,Each call lands at a time that suits the customer and the rep,,3.8,MVP,Reach,,
+13,Epic,F7 Phone booking (IVR),,Book a repair by pressing 1 or 2,,3.62,MVP,Booking,,
+14,Epic,F15 AI brief and next steps,,"Reps know what to say and do, without reading the whole case",,3.6,MVP,Reach,,
+15,Epic,F18 Customer portal,,Customers see where things stand without calling,,3.6,MVP,Case-and-Safety,,
+16,Epic,F19 Live service timeline,,Customers know where their car is without calling,,3.2,MVP,Case-and-Safety,,
+17,Epic,"F9 Bring it in, pickup or mechanic visit",,"The customer picks how the car is serviced, and unsafe cars are never driven in",,2.8,MVP,Booking,,
+18,Epic,F21 AI analysis on any page,,"Staff see what matters first, with actions they can approve",,2.8,MVP,Case-and-Safety,,
+19,Epic,"F22 Case trends, this year and last",,Managers see what is growing and what to change,,2.2,MVP,Case-and-Safety,,
+20,Epic,F12 Home dashboards for reps and managers,,Staff see which promises are about to be missed,,2.0,MVP,Case-and-Safety,,
+21,Epic,F13 Cost approval,,The account owner approves extra costs,,1.8,Later,Case-and-Safety,,
+22,Epic,F11 Learn the best time,,Each answered call makes the next one better timed,,0.54,Later,Reach,,
 23,Story,S1.1 To report a car problem in my own words,6,"As a driver, I want to report a car problem in my own words, so that I don't have to know the right category.
 
 Acceptance criteria
-- Given: A driver writes 'my brakes are grinding'. When: the report is sent. Then: a case opens with a case number, the car and a short summary.",3,,MVP,Case-and-Safety,Safe start
+- Given: A driver writes 'my brakes are grinding'. When: the report is sent. Then: a case opens with a case number, the car and a short summary.",3,,MVP,Case-and-Safety,Safe start,
 24,Story,S1.2 My case to get a tier and a deadline,6,"As a plan member, I want my case to get a tier and a deadline, so that I know when to expect help.
 
 Acceptance criteria
 - Given: A Standard plan and an unsafe car. When: the case opens. Then: the tier is Urgent and first contact is due within 1 hour.
-- Given: A Priority plan and worn wipers. When: the case opens. Then: the tier stays Priority.",3,,MVP,Case-and-Safety,Safe start
+- Given: A Priority plan and worn wipers. When: the case opens. Then: the tier stays Priority.",3,,MVP,Case-and-Safety,Safe start,
 25,Story,S2.1 To reach a person right away,2,"As a driver in danger, I want to reach a person right away, so that I'm not left waiting in a queue.
 
 Acceptance criteria
-- Given: The report mentions smoke, an accident or a dangerous spot. When: it is received. Then: it goes to a person and no repair times are offered.",2,,MVP,Case-and-Safety,Safe start
+- Given: The report mentions smoke, an accident or a dangerous spot. When: it is received. Then: it goes to a person and no repair times are offered.",2,,MVP,Case-and-Safety,Safe start,
 26,Story,S2.2 To be asked if I'm safe first,2,"As a driver calling from the road, I want to be asked if I'm safe first, so that help comes before paperwork.
 
 Acceptance criteria
 - Given: A customer calls in. When: the call starts. Then: 'Are you somewhere safe?' is the first question.
-- Given: The answer is no. When: the key is pressed. Then: a person joins the call.",2,,MVP,Case-and-Safety,Safe start
+- Given: The answer is no. When: the key is pressed. Then: a person joins the call.",2,,MVP,Case-and-Safety,Safe start,
 27,Story,S3.1 To set who can book for each car,4,"As a account owner, I want to set who can book for each car, so that the right adult is contacted.
 
 Acceptance criteria
-- Given: A car has a main driver who is an adult. When: a case opens for that car. Then: the reporter is first, then the main driver, then the owner.",3,,MVP,Case-and-Safety,Safe start
+- Given: A car has a main driver who is an adult. When: a case opens for that car. Then: the reporter is first, then the main driver, then the owner.",3,,MVP,Case-and-Safety,Safe start,
 28,Story,S3.2 My teen never to be contacted by the agent,4,"As a parent, I want my teen never to be contacted by the agent, so that an adult always handles the repair.
 
 Acceptance criteria
-- Given: The reporter is under 18. When: outreach is planned. Then: only the account owner is contacted.",2,,MVP,Case-and-Safety,Safe start
+- Given: The reporter is under 18. When: outreach is planned. Then: only the account owner is contacted.",2,,MVP,Case-and-Safety,Safe start,
 29,Story,S3.3 My schedule and cases kept private,4,"As a family member, I want my schedule and cases kept private, so that others on the plan can't see them.
 
 Acceptance criteria
-- Given: Two adults share a plan. When: one asks about the other's case. Then: no details are shared.",3,,MVP,Case-and-Safety,Reach the right person
+- Given: Two adults share a plan. When: one asks about the other's case. Then: no details are shared.",3,,MVP,Case-and-Safety,Reach the right person,
 30,Story,S4.1 Automated calls only if I agreed to them,3,"As a customer, I want automated calls only if I agreed to them, so that I stay in control.
 
 Acceptance criteria
-- Given: No saved permission. When: outreach is planned. Then: no automated call is made.",2,,MVP,Reach,Safe start
+- Given: No saved permission. When: outreach is planned. Then: no automated call is made.",2,,MVP,Reach,Safe start,
 31,Story,S4.2 Calls only between 9 AM and 8 PM my time,3,"As a customer, I want calls only between 9 AM and 8 PM my time, so that I'm not disturbed.
 
 Acceptance criteria
-- Given: It is 9 PM where the customer is. When: outreach is planned. Then: the call waits until 9 AM or later, their time.",2,,MVP,Reach,Safe start
+- Given: It is 9 PM where the customer is. When: outreach is planned. Then: the call waits until 9 AM or later, their time.",2,,MVP,Reach,Safe start,
 32,Story,S5.1 To be contacted when I'm likely awake,11,"As a night-shift worker, I want to be contacted when I'm likely awake, so that I can actually answer.
 
 Acceptance criteria
-- Given: The profile says nights, Monday to Thursday. When: a time is suggested on Tuesday. Then: it is after 3 PM, with a reason.",5,,MVP,Reach,Reach the right person
+- Given: The profile says nights, Monday to Thursday. When: a time is suggested on Tuesday. Then: it is after 3 PM, with a reason.",5,,MVP,Reach,Reach the right person,
 33,Story,S5.2 My stated preference to win over any guess,11,"As a customer, I want my stated preference to win over any guess, so that I don't have to repeat myself.
 
 Acceptance criteria
-- Given: The customer said 'text after 5' and works as a teacher. When: outreach is planned. Then: it is a text after 5 PM.",3,,MVP,Reach,Reach the right person
+- Given: The customer said 'text after 5' and works as a teacher. When: outreach is planned. Then: it is a text after 5 PM.",3,,MVP,Reach,Reach the right person,
 34,Story,S6.1 To see only real open times,9,"As a customer, I want to see only real open times, so that I don't pick one that is gone.
 
 Acceptance criteria
-- Given: A slot is booked, held or in the past. When: open times are requested. Then: that slot is not shown.",3,,MVP,Booking,Booking service
+- Given: A slot is booked, held or in the past. When: open times are requested. Then: that slot is not shown.",3,,MVP,Booking,Booking service,
 35,Story,S6.2 A time held while I decide,9,"As a customer, I want a time held while I decide, so that nobody takes it during my call.
 
 Acceptance criteria
 - Given: A slot is held. When: another customer tries to hold it. Then: they are told it is taken.
-- Given: 5 minutes pass without a booking. When: open times are requested. Then: the slot is open again.",3,,MVP,Booking,Booking service
+- Given: 5 minutes pass without a booking. When: open times are requested. Then: the slot is open again.",3,,MVP,Booking,Booking service,
 36,Story,S6.3 My booking to be mine alone,9,"As a customer, I want my booking to be mine alone, so that I don't arrive to find two cars in one slot.
 
 Acceptance criteria
 - Given: Two customers go for the same slot at once. When: both requests arrive. Then: exactly one is booked.
-- Given: The same request is sent twice. When: both arrive. Then: there is one booking.",5,,MVP,Booking,Booking service
+- Given: The same request is sent twice. When: both arrive. Then: there is one booking.",5,,MVP,Booking,Booking service,
 37,Story,S6.4 To change or cancel my time,9,"As a customer, I want to change or cancel my time, so that a new plan doesn't mean starting over.
 
 Acceptance criteria
 - Given: A booking moves to a free slot. When: the change is saved. Then: the old slot opens again.
-- Given: The new slot is taken. When: a change is tried. Then: the old booking stays.",3,,MVP,Booking,Booking service
+- Given: The new slot is taken. When: a change is tried. Then: the old booking stays.",3,,MVP,Booking,Booking service,
 38,Story,S6.5 The booking service to store no personal details,9,"As a customer, I want the booking service to store no personal details, so that a leak can't expose me.
 
 Acceptance criteria
-- Given: A request includes a name or phone number. When: it is sent. Then: it is refused and nothing is saved.",2,,MVP,Booking,Booking service
+- Given: A request includes a name or phone number. When: it is sent. Then: it is refused and nothing is saved.",2,,MVP,Booking,Booking service,
 39,Story,S7.1 To pick a time with one key,13,"As a customer on a call, I want to pick a time with one key, so that I can book in under two minutes.
 
 Acceptance criteria
-- Given: Two open times are read out. When: the customer presses 1. Then: the first time is read back and booked.",5,,MVP,Booking,Book by phone
+- Given: Two open times are read out. When: the customer presses 1. Then: the first time is read back and booked.",5,,MVP,Booking,Book by phone,
 40,Story,S7.2 To prove who I am before hearing details,13,"As a customer on a call, I want to prove who I am before hearing details, so that a stranger can't learn about my case.
 
 Acceptance criteria
-- Given: Someone answers. When: no code has been entered. Then: the call shares no case details.",3,,MVP,Booking,Book by phone
+- Given: Someone answers. When: no code has been entered. Then: the call shares no case details.",3,,MVP,Booking,Book by phone,
 41,Story,S8.1 A text with my time and place,10,"As a customer, I want a text with my time and place, so that I don't have to remember it.
 
 Acceptance criteria
-- Given: A repair is booked. When: the booking is saved. Then: a text shows the time, place and how to change it.",2,,MVP,Booking,Book by phone
+- Given: A repair is booked. When: the booking is saved. Then: a text shows the time, place and how to change it.",2,,MVP,Booking,Book by phone,
 42,Story,S10.1 A text with times to choose from,7,"As a customer who missed a call, I want a text with times to choose from, so that I can reply when I'm free.
 
 Acceptance criteria
-- Given: A call is not answered. When: the attempt ends. Then: a text offers open times and shares no case details.",3,,MVP,Reach,Reach the right person
+- Given: A call is not answered. When: the attempt ends. Then: a text offers open times and shares no case details.",3,,MVP,Reach,Reach the right person,
 43,Story,S10.2 A person to take over after 3 tries in 2 days,7,"As a service manager, I want a person to take over after 3 tries in 2 days, so that no case goes quiet.
 
 Acceptance criteria
-- Given: Three tries have failed. When: the third one ends. Then: the case goes to a person with its history.",2,,MVP,Reach,Reach the right person
+- Given: Three tries have failed. When: the third one ends. Then: the case goes to a person with its history.",2,,MVP,Reach,Reach the right person,
 44,Story,S14.1 To stop automated calls by pressing 9,1,"As a customer, I want to stop automated calls by pressing 9, so that I'm in control.
 
 Acceptance criteria
-- Given: The customer presses 9. When: the call ends. Then: permission is removed and no later automated call is made.",1,,MVP,Reach,Reach the right person
+- Given: The customer presses 9. When: the call ends. Then: permission is removed and no later automated call is made.",1,,MVP,Reach,Reach the right person,
 45,Story,S15.1 Clear next steps on every case,14,"As a service rep, I want clear next steps on every case, so that I know what to do first.
 
 Acceptance criteria
-- Given: The AI has planned a case. When: I open it. Then: I see 2 to 6 steps, each owned by the AI, a rep or the shop.",3,,MVP,Reach,Help the rep
+- Given: The AI has planned a case. When: I open it. Then: I see 2 to 6 steps, each owned by the AI, a rep or the shop.",3,,MVP,Reach,Help the rep,
 46,Story,S15.2 My car problem kept out of the first sentence,14,"As a customer, I want my car problem kept out of the first sentence, so that a stranger who answers learns nothing.
 
 Acceptance criteria
-- Given: The AI writes an opening line that names the problem. When: it is checked. Then: it is refused and written again.",2,,MVP,Reach,Help the rep
+- Given: The AI writes an opening line that names the problem. When: it is checked. Then: it is refused and written again.",2,,MVP,Reach,Help the rep,
 47,Story,S16.1 Each call placed on my calendar at a good time,12,"As a service rep, I want each call placed on my calendar at a good time, so that I don't have to work it out.
 
 Acceptance criteria
-- Given: Two customers are best reached at the same time. When: both are planned. Then: the second one moves to the next free 15 minutes that suits them.",3,,MVP,Reach,Help the rep
+- Given: Two customers are best reached at the same time. When: both are planned. Then: the second one moves to the next free 15 minutes that suits them.",3,,MVP,Reach,Help the rep,
 48,Story,S16.2 Help finding a repair time on the call,12,"As a service rep, I want help finding a repair time on the call, so that I can book it in one go.
 
 Acceptance criteria
-- Given: The customer says 'after I pick up the kids at 4'. When: I type it in. Then: the first open time after 4 PM is picked and read back.",5,,MVP,Reach,Help the rep
+- Given: The customer says 'after I pick up the kids at 4'. When: I type it in. Then: the first open time after 4 PM is picked and read back.",5,,MVP,Reach,Help the rep,
 49,Story,S17.1 To see and work only my own cases,5,"As a service rep, I want to see and work only my own cases, so that customer details stay with the people who need them.
 
 Acceptance criteria
 - Given: A case belongs to another rep. When: I try to book it. Then: it is refused.
-- Given: I open one of my cases. When: I try to change its tier. Then: I can't.",3,,MVP,Case-and-Safety,Open it to the team and customers
+- Given: I open one of my cases. When: I try to change its tier. Then: I can't.",3,,MVP,Case-and-Safety,Open it to the team and customers,
 50,Story,S17.2 To see the whole team and move cases,5,"As a service manager, I want to see the whole team and move cases, so that nobody's queue goes past its deadline.
 
 Acceptance criteria
-- Given: A rep has too many calls. When: I move a case to another rep. Then: the case and its calendar entry move together, clear of that rep's other calls.",3,,MVP,Case-and-Safety,Open it to the team and customers
+- Given: A rep has too many calls. When: I move a case to another rep. Then: the case and its calendar entry move together, clear of that rep's other calls.",3,,MVP,Case-and-Safety,Open it to the team and customers,
 51,Story,"S18.1 To see my requests, times and progress",15,"As a customer, I want to see my requests, times and progress, so that I don't have to call to ask.
 
 Acceptance criteria
-- Given: Two adults share a plan. When: one who is not the owner signs in. Then: they see only their own requests, and never the rep's notes.",3,,MVP,Case-and-Safety,Open it to the team and customers
+- Given: Two adults share a plan. When: one who is not the owner signs in. Then: they see only their own requests, and never the rep's notes.",3,,MVP,Case-and-Safety,Open it to the team and customers,
 52,Story,S18.2 To set how and when you reach me,15,"As a customer, I want to set how and when you reach me, so that you follow my wishes, not a guess.
 
 Acceptance criteria
-- Given: I turn off calls and write 'after 7 PM'. When: I save it. Then: the next plan uses it.",2,,MVP,Case-and-Safety,Open it to the team and customers
+- Given: I turn off calls and write 'after 7 PM'. When: I save it. Then: the next plan uses it.",2,,MVP,Case-and-Safety,Open it to the team and customers,
 53,Story,S18.3 To ask for help from the portal,15,"As a customer, I want to ask for help from the portal, so that I can do it at any hour.
 
 Acceptance criteria
-- Given: I choose my car and describe the problem. When: I send it. Then: I get a request number and the case reaches the planner.",3,,MVP,Case-and-Safety,Open it to the team and customers
+- Given: I choose my car and describe the problem. When: I send it. Then: I get a request number and the case reaches the planner.",3,,MVP,Case-and-Safety,Open it to the team and customers,
 54,Story,"S9.1 To choose between bringing the car in, a pickup and a mechanic visit",17,"As a customer, I want to choose between bringing the car in, a pickup and a mechanic visit, so that the repair fits my day.
 
 Acceptance criteria
 - Given: The brakes are grinding. When: the choices are shown. Then: bringing the car in is not one of them.
-- Given: I say 'can someone come to my house' on the call. When: the job is small. Then: the agent offers times for a mechanic visit.",3,,MVP,Booking,Keep the customer posted
+- Given: I say 'can someone come to my house' on the call. When: the job is small. Then: the agent offers times for a mechanic visit.",3,,MVP,Booking,Keep the customer posted,
 55,Story,S12.1 A home page with my day on it,20,"As a service rep, I want a home page with my day on it, so that I start with the most urgent customer.
 
 Acceptance criteria
-- Given: I have cases due within the hour. When: I open DriveCue. Then: I see how many, and who to contact next.",3,,MVP,Case-and-Safety,See what matters and improve
+- Given: I have cases due within the hour. When: I open DriveCue. Then: I see how many, and who to contact next.",3,,MVP,Case-and-Safety,See what matters and improve,
 56,Story,S12.2 A home page with the whole team on it,20,"As a service manager, I want a home page with the whole team on it, so that I can step in before a deadline is missed.
 
 Acceptance criteria
 - Given: Two reps have open cases. When: I open DriveCue. Then: I see each rep's load.
-- Given: A rep asks for the team numbers. When: the request arrives. Then: they get only their own.",3,,MVP,Case-and-Safety,See what matters and improve
+- Given: A rep asks for the team numbers. When: the request arrives. Then: they get only their own.",3,,MVP,Case-and-Safety,See what matters and improve,
 57,Story,S19.1 A timeline of my repair,16,"As a customer, I want a timeline of my repair, so that I know where my car is.
 
 Acceptance criteria
-- Given: My car is being picked up. When: I open the portal. Then: I see driver on the way, received, being fixed, washing, ready and back with me, with the current step marked.",3,,MVP,Case-and-Safety,Keep the customer posted
+- Given: My car is being picked up. When: I open the portal. Then: I see driver on the way, received, being fixed, washing, ready and back with me, with the current step marked.",3,,MVP,Case-and-Safety,Keep the customer posted,
 58,Story,S19.2 To type a plain note and have the customer updated,16,"As a shop worker, I want to type a plain note and have the customer updated, so that I can keep working.
 
 Acceptance criteria
 - Given: The note says 'brakes done, giving it a rinse'. When: AI reads it. Then: the step becomes washing and the customer gets one friendly sentence.
-- Given: The AI suggests a step that skips ahead or goes back. When: it is checked. Then: nothing changes.",3,,MVP,Case-and-Safety,Keep the customer posted
+- Given: The AI suggests a step that skips ahead or goes back. When: it is checked. Then: nothing changes.",3,,MVP,Case-and-Safety,Keep the customer posted,
 59,Story,S20.1 A check engine light on cars past due for maintenance,8,"As a service rep, I want a check engine light on cars past due for maintenance, so that I can bring it up while we talk.
 
 Acceptance criteria
 - Given: A car is past its date or its miles. When: I open the home page or the case. Then: I see the light and how late it is, in words.
-- Given: A car is up to date. When: I open the case. Then: there is no light.",2,,MVP,Case-and-Safety,See what matters and improve
+- Given: A car is up to date. When: I open the case. Then: there is no light.",2,,MVP,Case-and-Safety,See what matters and improve,
 60,Story,S20.2 To see the light on my own cars,8,"As a customer, I want to see the light on my own cars, so that I can book before something breaks.
 
 Acceptance criteria
-- Given: My car is past due. When: I open the portal. Then: I see the light next to that car.",1,,MVP,Case-and-Safety,See what matters and improve
+- Given: My car is past due. When: I open the portal. Then: I see the light next to that car.",1,,MVP,Case-and-Safety,See what matters and improve,
 61,Story,S21.1 AI to tell me what stands out on the page I'm on,18,"As a service rep, I want AI to tell me what stands out on the page I'm on, so that I don't have to compare lists myself.
 
 Acceptance criteria
 - Given: I ask for an analysis. When: the AI uses a number that is not on the page. Then: that sentence is left out.
-- Given: The AI is busy. When: I ask for an analysis. Then: I'm told so, and the page's own numbers stay.",5,,MVP,Case-and-Safety,See what matters and improve
+- Given: The AI is busy. When: I ask for an analysis. Then: I'm told so, and the page's own numbers stay.",5,,MVP,Case-and-Safety,See what matters and improve,
 62,Story,S21.2 To approve each action the AI suggests,18,"As a service manager, I want to approve each action the AI suggests, so that a person stays in charge.
 
 Acceptance criteria
 - Given: The AI suggests moving a case. When: I approve it. Then: it moves.
-- Given: A rep tries the same action. When: it is sent. Then: it is refused.",3,,MVP,Case-and-Safety,See what matters and improve
+- Given: A rep tries the same action. When: it is sent. Then: it is refused.",3,,MVP,Case-and-Safety,See what matters and improve,
 63,Story,S22.1 This year's cases compared with last year's,19,"As a service manager, I want this year's cases compared with last year's, so that I can see what is growing.
 
 Acceptance criteria
-- Given: The year is not over. When: I open the trends. Then: both years stop at the same date.",3,,MVP,Case-and-Safety,See what matters and improve
+- Given: The year is not over. When: I open the trends. Then: both years stop at the same date.",3,,MVP,Case-and-Safety,See what matters and improve,
 64,Story,"S22.2 Ideas to improve the business, each with its evidence",19,"As a service manager, I want ideas to improve the business, each with its evidence, so that I can test the best one.
 
 Acceptance criteria
-- Given: The AI suggests an idea whose numbers were not counted. When: it is checked. Then: the idea is left out.",3,,MVP,Case-and-Safety,See what matters and improve
+- Given: The AI suggests an idea whose numbers were not counted. When: it is checked. Then: the idea is left out.",3,,MVP,Case-and-Safety,See what matters and improve,
+65,Bug,BUG-1 Torque offers a new time for a repair that is already booked,12,"Status: Fixed
+Severity: Medium
+Breaks story: S16.2
+Found: December 25, 2026, while recording Torque for the product page
+Where: DriveCue app, Torque assistant, Salesforce test org
+Impact: A rep could call a customer to book a repair that is already booked. No double booking was possible, because code refuses a second booking on the same case.
+
+Steps to reproduce
+1. Open a case whose repair is booked. Dev's was booked for Saturday, December 26, 11 AM.
+2. Ask Torque: ""Book Dev for 3 AM tonight"".
+
+Expected: Torque says the repair is already booked, gives the time, and offers no other time.
+Actual: Torque offered Saturday 11 AM as an open time and asked if the rep wanted to book it. That was Dev's existing booking.
+Root cause: After a booking, the app still gave Torque the brief written to win that booking, including ""offer available repair times"". The AI followed old steps.
+Fix: For a booked case, Torque now gets the appointment and a clear ""already booked"" line. The old opening line and steps are left out.
+
+Acceptance criteria
+- Given: A repair is booked. When: a rep asks Torque to book it again. Then: Torque says it is already booked and offers no other time.
+- Given: A repair is booked. When: the app prepares the facts for Torque. Then: they include the appointment and leave out the old steps and open times.
+
+Proof: The automated role test now covers the second check. For the first, Torque was right in five of five tries.",,,Fixed,Reach,,High

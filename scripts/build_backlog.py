@@ -97,6 +97,20 @@ S = [
 ]
 # Stories that work today. The phone call is a simulation: no phone line or text service is connected.
 BUILT = set("S1.1 S1.2 S2.1 S3.1 S3.2 S4.1 S4.2 S5.1 S5.2 S6.1 S6.2 S6.3 S6.4 S6.5 S7.1 S7.2 S10.2 S14.1 S15.1 S15.2 S16.1 S16.2 S17.1 S17.2 S18.1 S18.2 S18.3 S9.1 S12.1 S12.2 S19.1 S19.2 S20.1 S20.2 S21.1 S21.2 S22.1 S22.2".split())
+# Bugs, written the way they would be raised in a Scrum team. Each one belongs to a story that it breaks.
+BUGS = [dict(
+    id="BUG-1", title="Torque offers a new time for a repair that is already booked", story="S16.2", status="Fixed", severity="Medium", priority="High",
+    found="December 25, 2026, while recording Torque for the product page",
+    where="DriveCue app, Torque assistant, Salesforce test org",
+    impact="A rep could call a customer to book a repair that is already booked. No double booking was possible, because code refuses a second booking on the same case.",
+    steps=["Open a case whose repair is booked. Dev's was booked for Saturday, December 26, 11 AM.", "Ask Torque: \"Book Dev for 3 AM tonight\"."],
+    expected="Torque says the repair is already booked, gives the time, and offers no other time.",
+    actual="Torque offered Saturday 11 AM as an open time and asked if the rep wanted to book it. That was Dev's existing booking.",
+    cause="After a booking, the app still gave Torque the brief written to win that booking, including \"offer available repair times\". The AI followed old steps.",
+    fix="For a booked case, Torque now gets the appointment and a clear \"already booked\" line. The old opening line and steps are left out.",
+    tests=["A repair is booked | a rep asks Torque to book it again | Torque says it is already booked and offers no other time", "A repair is booked | the app prepares the facts for Torque | they include the appointment and leave out the old steps and open times"],
+    proof="The automated role test now covers the second check. For the first, Torque was right in five of five tries.",
+    lesson="When a case changes status, check every place that still uses the old plan.")]
 INVEST = [
  ("Independent", "Can be built in any order where possible", "Stories that need another one first say so"),
  ("Negotiable", "States the need, not the design", "Screens and wording are left open"),
@@ -146,6 +160,7 @@ def check(fs, ss):
     pos = {x: i for i, sp in enumerate(SPRINTS) for x in sp[2].split()}
     for s in ss: assert all(pos[n] <= pos[s["id"]] for n in s["needs"]), s["id"]
     assert BUILT <= sid
+    for b in BUGS: assert b["story"] in sid and all(t.count("|") == 2 for t in b["tests"]), b["id"]
     assert {u for f in fs for u in f["uses"]} == uc and {f["service"] for f in fs} == sv
 
 def main():
@@ -172,16 +187,26 @@ def main():
             if s["feature"] != f["id"]: continue
             a(f"\n**{s['id']}** As a {s['who']}, I want {s['want']}, so that {s['why']}. *{s['points']} points{', needs ' + ', '.join(s['needs']) if s['needs'] else ''}{', built' if s['built'] else ', not built yet'}*\n")
             [a(f"- **Given** {t['given'][0].lower() + t['given'][1:] if t['given'][:2] in ('A ', 'An', 'Tw', 'Th', 'No', 'It', 'So') else t['given']}, **when** {t['when']}, **then** {t['then']}.") for t in s["tests"]]
+    a("\n## Bugs\n\nBugs are not given story points, so points count only new value. Severity is how much harm the bug can do. Priority is how soon to fix it.")
+    for b in BUGS:
+        a(f"\n### {b['id']} {b['title']}\n\n| | |\n|---|---|"); [a(f"| **{k}** | {v} |") for k, v in (("Status", b["status"]), ("Severity", b["severity"]), ("Priority", b["priority"]), ("Breaks story", b["story"]), ("Found", b["found"]), ("Where", b["where"]), ("Impact", b["impact"]))]
+        a("\n**Steps to reproduce**\n"); [a(f"{i}. {x}") for i, x in enumerate(b["steps"], 1)]
+        a(f"\n**Expected:** {b['expected']}\n\n**Actual:** {b['actual']}\n\n**Root cause:** {b['cause']}\n\n**Fix:** {b['fix']}\n\n**Acceptance criteria**\n")
+        for t in b["tests"]: g, w, th = [p.strip() for p in t.split("|")]; a(f"- **Given** {g[0].lower() + g[1:]}, **when** {w}, **then** {th}.")
+        a(f"\n**Proof:** {b['proof']}\n\n**For the retrospective:** {b['lesson']}")
     (ROOT / "BACKLOG.md").write_text("\n".join(L) + "\n")
     with open(ROOT / "backlog/jira-import.csv", "w", newline="") as h:
-        w = csv.writer(h); w.writerow("Issue Id,Issue Type,Summary,Parent,Description,Story Points,WSJF,Labels,Labels,Sprint goal".split(","))
+        w = csv.writer(h); w.writerow("Issue Id,Issue Type,Summary,Parent,Description,Story Points,WSJF,Labels,Labels,Sprint goal,Priority".split(","))
         pod = {s[0]: s[3].replace(" ", "-") for s in SERVICES}; n = {}
         for i, f in enumerate(fs, 1):
-            n[f["id"]] = i; w.writerow([i, "Epic", f"{f['id']} {f['name']}", "", f["benefit"], "", f["wsjf"], "MVP" if f["mvp"] else "Later", pod[f["service"]], ""])
+            n[f["id"]] = i; w.writerow([i, "Epic", f"{f['id']} {f['name']}", "", f["benefit"], "", f["wsjf"], "MVP" if f["mvp"] else "Later", pod[f["service"]], "", ""])
         for j, s in enumerate(ss, len(fs) + 1):
             f = next(f for f in fs if f["id"] == s["feature"]); d = f"As a {s['who']}, I want {s['want']}, so that {s['why']}.\n\nAcceptance criteria\n" + "\n".join(f"- Given: {t['given']}. When: {t['when']}. Then: {t['then']}." for t in s["tests"])
-            w.writerow([j, "Story", f"{s['id']} {s['want'][0].upper() + s['want'][1:]}", n[s["feature"]], d, s["points"], "", "MVP", pod[f["service"]], next(sp[1] for sp in SPRINTS if s["id"] in sp[2].split())])
-    data = dict(useCases=USE_CASES, services=SERVICES, pods=PODS, features=fs, stories=ss, invest=INVEST, sprints=SPRINTS)
+            w.writerow([j, "Story", f"{s['id']} {s['want'][0].upper() + s['want'][1:]}", n[s["feature"]], d, s["points"], "", "MVP", pod[f["service"]], next(sp[1] for sp in SPRINTS if s["id"] in sp[2].split()), ""])
+        for j, b in enumerate(BUGS, len(fs) + len(ss) + 1):
+            f = next(f for f in fs if f["id"] == "F" + b["story"][1:].split(".")[0]); k = "\n".join(f"{i}. {x}" for i, x in enumerate(b["steps"], 1)); t = "\n".join("- Given: {}. When: {}. Then: {}.".format(*[p.strip() for p in x.split("|")]) for x in b["tests"])
+            w.writerow([j, "Bug", f"{b['id']} {b['title']}", n[f["id"]], f"Status: {b['status']}\nSeverity: {b['severity']}\nBreaks story: {b['story']}\nFound: {b['found']}\nWhere: {b['where']}\nImpact: {b['impact']}\n\nSteps to reproduce\n{k}\n\nExpected: {b['expected']}\nActual: {b['actual']}\nRoot cause: {b['cause']}\nFix: {b['fix']}\n\nAcceptance criteria\n{t}\n\nProof: {b['proof']}", "", "", b["status"], pod[f["service"]], "", b["priority"]])
+    data = dict(useCases=USE_CASES, services=SERVICES, pods=PODS, features=fs, stories=ss, invest=INVEST, sprints=SPRINTS, bugs=BUGS)
     (ROOT / "docs/backlog.js").write_text("const BACKLOG = " + json.dumps(data, ensure_ascii=False) + ";\n")
     print(len(fs), "features,", sum(f["mvp"] for f in fs), "in the MVP,", len(ss), "stories,", sum(s["points"] for s in ss), "points. All checks passed")
     for f in fs: print(f"{f['wsjf']:6.2f} {f['id']:4} {'MVP  ' if f['mvp'] else 'later'} {f['name']}")

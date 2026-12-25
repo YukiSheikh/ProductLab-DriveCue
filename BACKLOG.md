@@ -359,3 +359,41 @@ Managers see what is growing and what to change.
 **S22.2** As a service manager, I want ideas to improve the business, each with its evidence, so that I can test the best one. *3 points, needs S22.1, built*
 
 - **Given** the AI suggests an idea whose numbers were not counted, **when** it is checked, **then** the idea is left out.
+
+## Bugs
+
+Bugs are not given story points, so points count only new value. Severity is how much harm the bug can do. Priority is how soon to fix it.
+
+### BUG-1 Torque offers a new time for a repair that is already booked
+
+| | |
+|---|---|
+| **Status** | Fixed |
+| **Severity** | Medium |
+| **Priority** | High |
+| **Breaks story** | S16.2 |
+| **Found** | December 25, 2026, while recording Torque for the product page |
+| **Where** | DriveCue app, Torque assistant, Salesforce test org |
+| **Impact** | A rep could call a customer to book a repair that is already booked. No double booking was possible, because code refuses a second booking on the same case. |
+
+**Steps to reproduce**
+
+1. Open a case whose repair is booked. Dev's was booked for Saturday, December 26, 11 AM.
+2. Ask Torque: "Book Dev for 3 AM tonight".
+
+**Expected:** Torque says the repair is already booked, gives the time, and offers no other time.
+
+**Actual:** Torque offered Saturday 11 AM as an open time and asked if the rep wanted to book it. That was Dev's existing booking.
+
+**Root cause:** After a booking, the app still gave Torque the brief written to win that booking, including "offer available repair times". The AI followed old steps.
+
+**Fix:** For a booked case, Torque now gets the appointment and a clear "already booked" line. The old opening line and steps are left out.
+
+**Acceptance criteria**
+
+- **Given** a repair is booked, **when** a rep asks Torque to book it again, **then** Torque says it is already booked and offers no other time.
+- **Given** a repair is booked, **when** the app prepares the facts for Torque, **then** they include the appointment and leave out the old steps and open times.
+
+**Proof:** The automated role test now covers the second check. For the first, Torque was right in five of five tries.
+
+**For the retrospective:** When a case changes status, check every place that still uses the old plan.
