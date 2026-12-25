@@ -44,6 +44,12 @@ Torque is an Agentforce agent that helps reps and managers inside the DriveCue a
 - **Danger comes first.** While testing, I saw Torque list an oil change above a car with smoke under the hood. Code now puts cases with danger at the top, and an automated test covers it.
 - **It is the only agent this app opens.** Salesforce's Agentforce panel starts on the first agent in the org. A small component in the app's bottom bar switches it to Torque when the app loads.
 
+The [product page](https://yukisheikh.github.io/ProductLab-DriveCue/#torque) shows three recorded conversations, word for word. `scripts/record_torque.py` records them.
+
+**One answer in the recording is wrong.** Torque said a car had no open case when it had one. The app had given it the right facts, and it was right in all six repeat tries. Code refuses to open a second maintenance case for a car that already has one, so the slip could not have created a duplicate.
+
+Recording also exposed a bug in my code. For a repair that was already booked, Torque was still given the old steps and offered another time. I fixed that, added a test, and it was then right in five of five tries.
+
 I tried Torque by hand on made-up cases. Its answers have not been scored.
 
 ## How well the AI did
