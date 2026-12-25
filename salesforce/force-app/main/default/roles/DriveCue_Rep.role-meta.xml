@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Role xmlns="http://soap.sforce.com/2006/04/metadata"><caseAccessLevel>Read</caseAccessLevel><description>Sees their own DriveCue cases.</description><mayForecastManagerShare>false</mayForecastManagerShare><name>DriveCue Rep</name><opportunityAccessLevel>Read</opportunityAccessLevel><parentRole>DriveCue_Manager</parentRole></Role>

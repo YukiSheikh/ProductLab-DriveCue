@@ -1,0 +1,28 @@
+{
+  "required" : [ ],
+  "unevaluatedProperties" : false,
+  "properties" : {
+    "about" : {
+      "title" : "About",
+      "description" : "The case number. For open_maintenance, the driver and the car.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "detail" : {
+      "title" : "Detail",
+      "description" : "For book, an open time from the case facts written as yyyy-MM-dd HH:mm. For shop_update, what the user said happened in the shop. For move_case, the name of the rep. Otherwise empty.",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    },
+    "kind" : {
+      "title" : "Kind",
+      "description" : "Exactly one of: book, shop_update, no_answer, open_maintenance, move_case",
+      "lightning:type" : "lightning__textType",
+      "lightning:isPII" : false,
+      "copilotAction:isUserInput" : false
+    }
+  },
+  "lightning:type" : "lightning__objectType"
+}

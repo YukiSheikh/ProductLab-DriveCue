@@ -23,6 +23,7 @@ export default class DriveCuePlanner extends LightningElement {
     async connectedCallback() { try { const m = await meInfo(); this.manager = m.manager; this.reps = m.reps; this.role = `${m.name}, ${m.manager ? 'manager' : 'service rep'}`; if (await startWaiting()) this.note = 'New requests came in from the portal. The AI is planning them now.'; } catch (e) { this.fail(e); } this.load(); carsList().then((c) => { this.cars = c; }).catch((e) => this.fail(e)); }
     fail(e) { this.note = (e && e.body && e.body.message) || 'Something went wrong. Please try again.'; }
     async run(work) { this.busy = true; this.note = ''; try { await work(); } catch (e) { this.fail(e); } finally { this.busy = false; } }
+    refresh() { this.clear(); this.load(); }
     async load() {
         try { this.rows = (await day({ team: this.team })).map((r) => this.dress(r)); } catch (e) { this.fail(e); return; }
         if (!this.rows.some((r) => r.id === this.selId)) this.selId = this.groups.length ? this.groups[0].rows[0].id : undefined;
@@ -50,6 +51,7 @@ export default class DriveCuePlanner extends LightningElement {
         return ['Needs a person now', 'AI is planning', 'Coming up', 'Booked'].map((name) => ({ name, rows: this.rows.filter((r) => r.group === name).sort((a, b) => (a.reachAt || '').localeCompare(b.reachAt || '')).map((r) => ({ ...r, on: String(r.id === this.selId), css: r.id === this.selId ? 'row on' : 'row' })) })).filter((g) => g.rows.length);
     }
     get minePressed() { return String(!this.team); } get teamPressed() { return String(this.team); } get mineCss() { return this.team ? 'chip' : 'chip on'; } get teamCss() { return this.team ? 'chip on' : 'chip'; }
+    get warning() { return this.sel.next === 'person' ? 'A person should call this customer now.' : 'No ideal time before the deadline. A person should watch this one.'; }
     get teamLoad() { const soon = Date.now() + 3600000, all = {}; this.rows.filter((r) => r.group !== 'Booked').forEach((r) => { const w = all[r.owner] || (all[r.owner] = { name: r.owner, open: 0, late: 0 }); w.open += 1; if (r.alert || (r.deadline && Date.parse(r.deadline) < soon)) w.late += 1; }); return Object.values(all); }
     showMine() { this.team = false; this.clear(); this.load(); } showTeam() { this.team = true; this.clear(); this.load(); }
     setRep(e) { this.newRep = e.detail.value; }

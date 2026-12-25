@@ -12,7 +12,7 @@ public with sharing class DC_Planner {
         Id me = UserInfo.getUserId(); Boolean all = team == true && DC_Access.isManager();
         List<Row> out = new List<Row>(); Map<String, Contact> people = new Map<String, Contact>();
         Set<Id> owners = new Set<Id>{ me }; if (all) for (Choice c : reps()) owners.add(c.value);
-        List<Case> cases = [SELECT Id, OwnerId, Owner.Name, CaseNumber, AccountId, Subject, Description, Status, Asset.Name, Asset.DC_Service_Due__c, Asset.DC_Miles__c, Asset.DC_Miles_Due__c, DC_Tier__c, DC_Next_Step__c, DC_Reach_Who__c, DC_Reach_At__c, DC_Deadline__c, DC_Place__c, DC_Reason__c, DC_Alert_Person__c, DC_Tries__c, DC_AI_Next_Steps__c, DC_AI_Data__c, DC_Service_Way__c, DC_Stage__c FROM Case WHERE DC_Next_Step__c != null AND IsClosed = false AND OwnerId IN :owners ORDER BY CreatedDate DESC LIMIT 40];
+        List<Case> cases = [SELECT Id, OwnerId, Owner.Name, CaseNumber, AccountId, Subject, Description, Status, Asset.Name, Asset.DC_Service_Due__c, Asset.DC_Miles__c, Asset.DC_Miles_Due__c, DC_Tier__c, DC_Next_Step__c, DC_Reach_Who__c, DC_Reach_At__c, DC_Deadline__c, DC_Place__c, DC_Reason__c, DC_Alert_Person__c, DC_Tries__c, DC_AI_Next_Steps__c, DC_AI_Data__c, DC_Service_Way__c, DC_Stage__c FROM Case WHERE RecordTypeId = :DC_Access.caseType() AND DC_Next_Step__c != null AND IsClosed = false AND OwnerId IN :owners ORDER BY CreatedDate DESC LIMIT 40];
         Set<Id> accounts = new Set<Id>(); for (Case c : cases) accounts.add(c.AccountId);
         for (Contact k : [SELECT FirstName, AccountId, DC_Time_Zone__c, DC_Ok_Calls__c, DC_Ok_Texts__c FROM Contact WHERE AccountId IN :accounts]) people.put(k.AccountId + k.FirstName, k);
         for (Case c : cases) {

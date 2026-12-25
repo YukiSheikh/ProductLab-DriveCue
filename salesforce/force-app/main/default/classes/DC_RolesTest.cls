@@ -3,9 +3,10 @@ private class DC_RolesTest {
     class Quiet extends DC_Agent.Model { public override String ask(String p) { return ''; } }
     static User make(String name, String profile, Id contactId, String permission) {
         User u = new User(FirstName = name, LastName = 'Test', Username = name + '.' + Crypto.getRandomInteger() + '@drivecue.test', Email = 'nobody@example.com', Alias = name.left(7), ProfileId = [SELECT Id FROM Profile WHERE Name = :profile LIMIT 1].Id, ContactId = contactId, TimeZoneSidKey = 'America/Chicago', LocaleSidKey = 'en_US', EmailEncodingKey = 'UTF-8', LanguageLocaleKey = 'en_US');
+        if (permission == 'DriveCue_Rep' || permission == 'DriveCue_Manager') u.UserRoleId = [SELECT Id FROM UserRole WHERE DeveloperName = :permission].Id;
         insert u; insert new PermissionSetAssignment(AssigneeId = u.Id, PermissionSetId = [SELECT Id FROM PermissionSet WHERE Name = :permission].Id); return u;
     }
-    static Case add(Id account, Id contact, Id car, Id owner, String next) { Case c = new Case(AccountId = account, ContactId = contact, AssetId = car, OwnerId = owner, Subject = 'DriveCue: s', Description = 'secret words', DC_Tier__c = 'Standard', DC_Next_Step__c = next, DC_Reach_Who__c = 'Ana', DC_Place__c = 'shop', DC_Reason__c = 'secret reason', DC_Reach_At__c = Datetime.now().addHours(1), DC_Deadline__c = Datetime.now().addHours(20), DC_AI_Data__c = '{"known":false,"free":{}}', DC_AI_Next_Steps__c = '1. AI: a'); insert as system c; return c; }
+    static Case add(Id account, Id contact, Id car, Id owner, String next) { Case c = new Case(RecordTypeId = DC_Access.caseType(), AccountId = account, ContactId = contact, AssetId = car, OwnerId = owner, Subject = 'DriveCue: s', Description = 'secret words', DC_Tier__c = 'Standard', DC_Next_Step__c = next, DC_Reach_Who__c = 'Ana', DC_Place__c = 'shop', DC_Reason__c = 'secret reason', DC_Reach_At__c = Datetime.now().addHours(1), DC_Deadline__c = Datetime.now().addHours(20), DC_AI_Data__c = '{"known":false,"free":{}}', DC_AI_Next_Steps__c = '1. AI: a'); insert as system c; return c; }
     static User rep, rep2, boss, customer; static Case mine, other; static Asset car;
     static void setup() {
         User admin = new User(Id = UserInfo.getUserId());
@@ -93,5 +94,30 @@ private class DC_RolesTest {
             Assert.areEqual(1, r.findings.size(), 'the invented number is dropped'); Assert.areEqual(2, r.actions.size(), JSON.serialize(r.actions)); Assert.areEqual(3, r.refused); Assert.isTrue(DC_Insight.approve('move_case', num, 'Repone Test').contains('Moved')); Assert.isTrue(DC_Insight.approve('open_maintenance', 'Late car / Ana', null).contains('Case opened'));
             try { DC_Insight.approve('open_maintenance', 'Late car / Ana', null); Assert.fail('only one case per car'); } catch (AuraHandledException e) { Assert.isNotNull(e); }
         }
+    }
+    class Phone extends DC_Torque.Line {
+        String kind, about, detail, code; Boolean down = false; String heard; Phone(String k, String a, String d) { kind = k; about = a; detail = d; }
+        public override Map<String, Object> send(String m, String session) { heard = m; if (down) return null; if (kind != null) DC_Torque.prepare(kind, about, detail, code == null ? m.substringAfter('Message code: ').left(6) : code); return new Map<String, Object>{ 'agentResponse' => '{"type":"Text","value":"Ready."}', 'sessionId' => 's1' }; }
+    }
+    @IsTest static void torqueReadsAndPreparesButAPersonApproves() {
+        setup(); String mineNum = [SELECT CaseNumber FROM Case WHERE Id = :mine.Id].CaseNumber, num = [SELECT CaseNumber FROM Case WHERE Id = :other.Id].CaseNumber; Id waiting;
+        System.runAs(rep) {
+            DC_TorqueWork.Request q = new DC_TorqueWork.Request(); String work = DC_TorqueWork.run(new List<DC_TorqueWork.Request>{ q })[0].work; Assert.isTrue(work.contains(mineNum)); Assert.isFalse(work.contains(num), 'a rep never hears about another rep\'s case');
+            DC_TorqueCase.Request c = new DC_TorqueCase.Request(); c.about = 'Ana'; Assert.isTrue(DC_TorqueCase.run(new List<DC_TorqueCase.Request>{ c })[0].facts.contains('Open one-hour appointments')); c.about = num; Assert.isTrue(DC_TorqueCase.run(new List<DC_TorqueCase.Request>{ c })[0].facts.contains('No open case'));
+            String t = DC_Torque.openTimes(DC_Torque.find(mineNum)[0])[0]; Phone p = new Phone('book', mineNum, t); DC_Torque.agent = p; DC_Torque.Reply r = DC_Torque.ask('book it', null, mine.Id); Assert.areEqual('Ready.', r.text); Assert.areEqual(1, r.actions.size()); Assert.isTrue(p.heard.contains(mineNum), 'the agent knows what is on screen');
+            Assert.areEqual('call', [SELECT DC_Next_Step__c FROM Case WHERE Id = :mine.Id].DC_Next_Step__c, 'nothing changes before approval'); waiting = r.actions[0].id; p.code = '000000'; Assert.areEqual(0, DC_Torque.ask('book it', null, mine.Id).actions.size(), 'a button never shows in another chat');
+            Assert.isTrue(DC_Torque.prepare('book', mineNum, '2020-01-01 09:00', '123456').contains('not open')); Assert.isTrue(DC_Torque.prepare('book', num, t, '123456').startsWith('Not prepared')); Assert.isTrue(DC_Torque.prepare('move_case', mineNum, 'Bossy', '123456').contains('Only a manager')); Assert.isTrue(DC_Torque.prepare('book', mineNum, t, null).contains('message code')); Assert.isTrue(DC_Torque.prepare('delete', mineNum, '', '123456').contains('cannot do that')); Assert.isTrue(DC_Torque.prepare('shop_update', mineNum, 'done', '123456').contains('No repair'));
+            try { DC_Torque.ask('hi', null, other.Id); Assert.fail('not their case'); } catch (AuraHandledException e) { Assert.isTrue(e.getMessage().contains('another rep')); }
+        }
+        System.runAs(boss) { try { DC_Torque.approve(waiting); Assert.fail('only the person who asked can approve'); } catch (AuraHandledException e) { Assert.isTrue(e.getMessage().contains('expired')); } Assert.isTrue(DC_Torque.prepare('move_case', num, 'Repone', '123456').startsWith('Prepared')); Assert.areEqual(2, DC_Torque.find('car').size() + DC_Torque.find('secret').size()); Assert.isTrue(DC_Torque.unsure(DC_Torque.find('secret'), 'secret').contains('More than one')); }
+        System.runAs(rep) {
+            Assert.isTrue(DC_Torque.approve(waiting).contains('Booked')); Assert.areEqual('booked', [SELECT DC_Next_Step__c FROM Case WHERE Id = :mine.Id].DC_Next_Step__c); try { DC_Torque.approve(waiting); Assert.fail('works once'); } catch (AuraHandledException e) { Assert.isTrue(e.getMessage().contains('already used')); }
+            Phone p = new Phone(null, null, null); p.down = true; DC_Torque.agent = p; try { DC_Torque.ask('hi', null, null); Assert.fail('must say it is busy'); } catch (AuraHandledException e) { Assert.isTrue(e.getMessage().contains('right now')); }
+        }
+    }
+    @IsTest static void dangerComesFirst() {
+        setup(); update as system new List<Case>{ new Case(Id = mine.Id, DC_Next_Step__c = 'person', DC_Alert_Person__c = false), new Case(Id = other.Id, DC_Next_Step__c = 'person', DC_Alert_Person__c = true, DC_Reach_At__c = null) };
+        Map<Id, Case> n = new Map<Id, Case>([SELECT CaseNumber FROM Case WHERE Id IN (:mine.Id, :other.Id)]);
+        System.runAs(boss) { String work = DC_TorqueWork.run(new List<DC_TorqueWork.Request>{ new DC_TorqueWork.Request() })[0].work; Assert.isTrue(work.indexOf(n.get(other.Id).CaseNumber) < work.indexOf(n.get(mine.Id).CaseNumber), work); }
     }
 }

@@ -1,5 +1,7 @@
 /** Who may do what. Reps work their own cases. Managers see the team. Checked on the server for every action. */
 public without sharing class DC_Access {
+    /** DriveCue cases have their own record type, so other apps in the org never mix with them. */
+    public static Id caseType() { return Schema.SObjectType.Case.getRecordTypeInfosByDeveloperName().get('DriveCue_Case').getRecordTypeId(); }
     public static Boolean isManager() { return FeatureManagement.checkPermission('DC_Manage'); }
     public static void check(Id caseId) {
         if (isManager()) return;

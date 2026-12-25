@@ -8,6 +8,7 @@
   <button class="main" onclick={sendNew} disabled={busy}>Open case and plan it</button>
 </section>
 <p class="note" role="status" lwc:if={note}>{note}</p>
+<div class="torque"><c-drive-cue-torque record-id={selId} onchanged={refresh}></c-drive-cue-torque></div>
 <div class="cols">
   <nav aria-label="Outreach list">
     <p lwc:if={empty} class="muted">No open cases. Choose New case to add one.</p>
@@ -17,7 +18,7 @@
   </nav>
   <article lwc:if={sel}>
     <div class="top"><div><h2>{sel.title}</h2><p class="muted">Case {sel.caseNumber} · {sel.car} · {sel.owner}</p><c-drive-cue-light lwc:if={sel.light} why={sel.light}></c-drive-cue-light></div><a href={sel.url} target="_blank">Open case</a></div>
-    <p class="alert" lwc:if={sel.alert}>No ideal time before the deadline. A person should watch this one.</p>
+    <p class="alert" lwc:if={sel.alert}>{warning}</p>
     <dl><div><dt>When</dt><dd>{sel.when}<small lwc:if={sel.theirTime}>Their time: {sel.theirTime}</small></dd></div><div><dt>Deadline</dt><dd>{sel.due}<small>{sel.tier} tier</small></dd></div><div><dt>Allowed</dt><dd>{sel.phoneOk}<small>{sel.triesText}</small></dd></div><div><dt>Repair at</dt><dd>{sel.placeText}</dd></div></dl>
     <blockquote>{sel.message}</blockquote>
     <template lwc:if={sel.opening}><h3>Open with</h3><p class="open">{sel.opening}</p></template>

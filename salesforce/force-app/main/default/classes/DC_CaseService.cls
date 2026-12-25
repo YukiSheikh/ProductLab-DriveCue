@@ -7,7 +7,7 @@ public with sharing class DC_CaseService {
         List<Case> cases = new List<Case>();
         for (Report r : reports) {
             Asset a = [SELECT AccountId FROM Asset WHERE Id = :r.assetId WITH USER_MODE]; List<Entitlement> e = [SELECT Id FROM Entitlement WHERE AccountId = :a.AccountId AND Name = 'DriveCue car care plan' LIMIT 1];
-            cases.add(new Case(AccountId = a.AccountId, ContactId = r.contactId, AssetId = r.assetId, EntitlementId = e.isEmpty() ? null : e[0].Id, Subject = 'DriveCue: car problem', Description = r.message, Origin = 'Web', DC_Next_Step__c = 'agent is planning'));
+            cases.add(new Case(RecordTypeId = DC_Access.caseType(), AccountId = a.AccountId, ContactId = r.contactId, AssetId = r.assetId, EntitlementId = e.isEmpty() ? null : e[0].Id, Subject = 'DriveCue: car problem', Description = r.message, Origin = 'Web', DC_Next_Step__c = 'agent is planning'));
         }
         insert as system cases; List<Id> ids = new List<Id>();
         for (Case c : cases) { ids.add(c.Id); if (!Test.isRunningTest()) System.enqueueJob(new Job(c.Id)); }

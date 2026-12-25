@@ -48,7 +48,7 @@ public without sharing class DC_Portal {
         Contact k = signedInOnly(); if (String.isBlank(message)) throw DC_Access.problem('Tell us what is wrong with the car first.');
         List<Asset> a = [SELECT Id, ContactId, Account.OwnerId FROM Asset WHERE Id = :carId AND AccountId = :k.AccountId WITH SYSTEM_MODE]; if (a.isEmpty() || (k.DC_Role__c != 'account owner' && a[0].ContactId != k.Id)) throw DC_Access.problem('Choose one of your cars.');
         List<Entitlement> e = [SELECT Id FROM Entitlement WHERE AccountId = :k.AccountId AND Name = 'DriveCue car care plan' WITH SYSTEM_MODE LIMIT 1];
-        Case c = new Case(AccountId = k.AccountId, ContactId = k.Id, AssetId = carId, OwnerId = a[0].Account.OwnerId, EntitlementId = e.isEmpty() ? null : e[0].Id, Subject = 'DriveCue: car problem', Description = message.left(1000), Origin = 'Web', DC_Next_Step__c = 'sent from the portal'); insert as system c;
+        Case c = new Case(RecordTypeId = DC_Access.caseType(), AccountId = k.AccountId, ContactId = k.Id, AssetId = carId, OwnerId = a[0].Account.OwnerId, EntitlementId = e.isEmpty() ? null : e[0].Id, Subject = 'DriveCue: car problem', Description = message.left(1000), Origin = 'Web', DC_Next_Step__c = 'sent from the portal'); insert as system c;
         return [SELECT CaseNumber FROM Case WHERE Id = :c.Id WITH SYSTEM_MODE].CaseNumber;
     }
 }
